@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructivo: cálculo de correas de cubierta con perfiles Acesco</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141414,#f1ece9);--mut:light-dark(#5d5d5d,#b3aba6);--line:light-dark(#dcdcdc,#3a302c);--acc:#ff4a1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--acc);color:#120d0b;padding:22px 0 18px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header a{color:#120d0b;font-weight:700}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;margin:0 0 6px}
+h2{font-size:26px;margin:36px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:20px;margin:24px 0 8px}
+main{padding:10px 0 40px}
+li{margin:4px 0}
+.nota{color:var(--mut)}
+@media print{header a{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Instructivo: cálculo de correas de cubierta con perfiles Acesco</h1>
+<p>Construcción y Diseño Estructural II (17146), Facultad de Arquitectura, Universidad del Atlántico. Diciembre de 2026.</p>
+<p><a href="index.html">Abrir la aplicación</a></p>
+</div></header>
+<main class="wrap">
+
+<h2>1. Para qué sirve la aplicación</h2>
+<p>La aplicación web "Correas de cubierta con perfiles Acesco" calcula la correa de la cubierta de su proyecto con los perfiles C de lámina formada en frío del catálogo Acesco (PHR Grado 50). Usted ingresa la geometría y las cargas; la aplicación arma las combinaciones de NSR-10, revisa los 35 perfiles del catálogo por resistencia y deflexión, recomienda el más liviano que cumple y genera la memoria de cálculo para su trabajo final.</p>
+<p>Normas y fuentes que usa:</p>
+<ul>
+<li>NSR-10 Título B: combinaciones de carga (B.2.4.2), carga viva de cubierta (Tabla B.4.2.1-2), granizo (B.4.8.3) y presión mínima de viento (B.6.1.3.2).</li>
+<li>NSR-10 Título F, capítulo F.4, por el método de diseño con coeficientes de carga y resistencia (DCCR), con Fy = 345 MPa.</li>
+<li>Acesco, Manual técnico Perfiles C y Z Grado 50, Tabla 14 (propiedades de los perfiles PHR), y Ficha técnica de perfiles, actualización No. 12 (marzo de 2025).</li>
+<li>Límites de deflexión de referencia: IBC, Tabla 1604.3.</li>
+</ul>
+<p>El software oficial de Acesco para este cálculo se llama Arquimet. Esta aplicación es independiente y sirve como alternativa académica.</p>
+
+<h2>2. Conceptos que debe tener claros</h2>
+<ul>
+<li><strong>Correa:</strong> viga secundaria que se apoya en las cerchas o vigas principales y sostiene la teja. Su luz L es la distancia entre cerchas.</li>
+<li><strong>Separación s:</strong> distancia entre correas, medida sobre la pendiente de la cubierta. Define el ancho aferente de carga.</li>
+<li><strong>Pendiente:</strong> se ingresa en porcentaje. Una pendiente de 30 % equivale a un ángulo θ = arctan(0.30) = 16.7°.</li>
+<li><strong>Templetes:</strong> varillas o tensores que unen las correas a mitad de luz (1 templete) o a los tercios (2 templetes). Reducen la flexión en el eje débil y la longitud sin arriostrar para el pandeo lateral-torsional.</li>
+<li><strong>Carga muerta D:</strong> peso de la teja y de lo que cuelga de la correa (cielo raso, instalaciones). El peso propio del perfil lo suma la aplicación.</li>
+<li><strong>Carga viva de cubierta Lr:</strong> 0.35 kN/m² si la pendiente supera 15° y 0.50 kN/m² si es de 15° o menos (cubierta inclinada en estructura metálica, NSR-10 Tabla B.4.2.1-2).</li>
+<li><strong>Viento:</strong> presión neta sobre la cubierta en dos sentidos: presión (empuja la teja hacia la correa) y succión (la levanta). Se obtiene con NSR-10 B.6 para componentes y revestimientos; el mínimo es 0.40 kN/m².</li>
+</ul>
+
+<h2>3. Paso a paso</h2>
+<ol>
+<li>Abra la <a href="index.html">aplicación</a> desde el enlace que le entregó el docente.</li>
+<li>En <strong>Proyecto</strong>, escriba su nombre, el nombre del proyecto y la ciudad. Estos datos salen en el encabezado de la memoria.</li>
+<li>En <strong>Geometría</strong>, ingrese la luz L en metros, la separación s en metros, la pendiente en porcentaje y el número de templetes. La aplicación muestra el ángulo θ debajo de la pendiente.</li>
+<li>En <strong>Cargas</strong>, ingrese en kN/m² el peso de la teja y las otras cargas muertas. Revise la carga viva Lr: la aplicación la propone según la pendiente, pero usted puede cambiarla. Deje el granizo en 0 salvo que su proyecto esté por encima de 2000 m s.n.m.</li>
+<li>Ingrese la presión y la succión de viento en kN/m². Si alguna es menor que 0.40 kN/m², aparece una advertencia en rojo.</li>
+<li>En <strong>Criterios</strong>, elija el límite de deflexión: L/180 si la correa no sostiene cielo raso, L/240 con cielo raso no frágil, L/360 con cielo raso frágil (pañete o yeso). Deje la rigidez rotacional de la cubierta kφ en 0, salvo que tenga un valor de ensayo o del fabricante de la cubierta.</li>
+<li>Si la cubierta cumple las condiciones del numeral 3.1, marque en <strong>Criterios</strong> la casilla <strong>La cubierta arriostra lateralmente el ala superior de la correa</strong>. Si tiene duda, déjela sin marcar.</li>
+<li>Pulse <strong>Calcular</strong>. Arriba a la derecha aparece el perfil recomendado, su sección con dimensiones y las barras de relación demanda/capacidad. Una barra que supera la línea punteada (1.00) significa que esa verificación no cumple.</li>
+<li>Revise la tabla <strong>Todos los perfiles del catálogo</strong>. Si por disponibilidad o por uniformidad con otras correas prefiere otro perfil, toque su fila o elíjalo en "Perfil para la memoria". La memoria se rehace con ese perfil.</li>
+<li>Baje a <strong>Memoria de cálculo</strong>. Pulse <strong>Copiar memoria</strong> y péguela en Word o Google Docs; conserva tablas y títulos. También puede usar <strong>Descargar Word (.doc)</strong>, <strong>Descargar HTML (abre en Word)</strong> o <strong>Imprimir o guardar PDF</strong>.</li>
+<li>Complete la memoria en su documento con el plano de la cubierta, la ubicación de las correas y el detalle de apoyo en la cercha.</li>
+</ol>
+
+<h3>3.1 Cuándo marcar "La cubierta arriostra lateralmente el ala superior"</h3>
+<p>Con carga de gravedad, el ala comprimida de la correa es la superior, la que recibe la teja. Según NSR-10 F.4.4.3.2, cuando esa ala está conectada a un tablero metálico o panel de tal manera que restrinja de manera efectiva su deflexión lateral, queda arriostrada; y el pandeo lateral-torsional de F.4.3.3.1.2.1 no se aplica a alas comprimidas arriostradas. Con la casilla marcada, la aplicación no revisa ese modo con gravedad y sigue revisando el pandeo local (F.4.3.3.1.1) y el distorsional (F.4.3.3.1.4).</p>
+<p>Marque la casilla solo si se cumplen las dos condiciones:</p>
+<ul>
+<li>La teja es un tablero metálico o panel fijado al ala superior de la correa de forma que impida su desplazamiento lateral.</li>
+<li>Hay dispositivos de anclaje en cada vano de correas, conectados en el ala superior o cerca de ella, que llevan la fuerza del diafragma de cubierta al apoyo, y el desplazamiento lateral del ala superior entre líneas de anclaje, con cargas de servicio, no supera L/360 (NSR-10 F.4.4.6.3.1). La aplicación no diseña estos anclajes.</li>
+</ul>
+<p>Con succión de viento, el ala comprimida es la inferior, que no está sujeta a la teja. Para ese caso NSR-10 F.4.4.6.1.1 da Mn = R·Se·Fy, con R = 0.70 si el peralte es de 165 mm o menos, 0.65 hasta 216 mm y 0.40 para perfiles C de 216 a 292 mm (Tabla F.4.4.6-1). La aplicación usa el método R si el perfil cumple los límites que dependen de su geometría: peralte de 292 mm o menos, peralte/espesor entre 60 y 170, peralte/ancho del ala entre 2.8 y 4.5, ancho plano del ala/espesor entre 16 y 43, luz de 10 m o menos y Fy de 410 MPa o menos. En el catálogo PHR los cumplen los perfiles C150 x 50 (1.5 y 2.0 mm), C203 x 67 y C254 x 67. Usted debe verificar las condiciones de la cubierta que pide el mismo numeral: lámina de acero con Fy de 340 MPa o más y espesor de 0.46 mm o más, crestas de 29 mm de altura o más a 305 mm como máximo, tornillos estructurales No. 12 o mayores cada 305 mm como máximo cerca del centro del ala, y ambas alas restringidas lateralmente en los apoyos.</p>
+<p>Si el perfil no cumple esos límites, la aplicación revisa con succión el pandeo lateral-torsional del ala inferior entre templetes, y la memoria indica que la NSR-10 pide en ese caso ensayos o un método racional de análisis.</p>
+
+<h2>4. Ejemplo resuelto</h2>
+<p>Vivienda en Barranquilla con cubierta de teja liviana sobre cerchas metálicas.</p>
+<h3>4.1 Datos</h3>
+<ul>
+<li>Luz de la correa L = 4.0 m; separación s = 1.0 m; pendiente 30 %; un templete a mitad de luz.</li>
+<li>Teja 0.10 kN/m²; otras cargas muertas 0.05 kN/m².</li>
+<li>Carga viva Lr = 0.35 kN/m² (θ = 16.7°, mayor que 15°).</li>
+<li>Viento: presión 0.40 kN/m²; succión 0.60 kN/m².</li>
+<li>Límite de deflexión L/180.</li>
+</ul>
+<h3>4.2 Resultado de la aplicación</h3>
+<p>Perfil recomendado: <strong>PHR C100 x 50 x 1.5 mm</strong> (peralte 100 mm, ala 50 mm, pestaña 15 mm, espesor 1.5 mm, 2.53 kgf/m), relación máxima 0.96, CUMPLE.</p>
+<h3>4.3 Comprobación a mano</h3>
+<p><strong>Cargas por metro de correa.</strong> Peso propio = 2.53 × 9.81 / 1000 = 0.025 kN/m.</p>
+<p>D = 0.15 × 1.0 + 0.025 = 0.175 kN/m; Lr = 0.35 kN/m; Wp = 0.40 kN/m; Ws = 0.60 kN/m.</p>
+<p>cos θ = 0.9578; sen θ = 0.2873.</p>
+<p><strong>Combinación que gobierna: 1.2D + 1.6Lr + 0.8W (presión), NSR-10 B.2.4-3.</strong></p>
+<p>Carga de gravedad mayorada = 1.2 × 0.175 + 1.6 × 0.35 = 0.770 kN/m.</p>
+<p>Perpendicular a la cubierta: wy = 0.770 × 0.9578 + 0.8 × 0.40 = 1.057 kN/m.</p>
+<p>Paralela a la cubierta: wx = 0.770 × 0.2873 = 0.221 kN/m.</p>
+<p><strong>Solicitaciones.</strong></p>
+<p>Mux = wy·L²/8 = 1.057 × 4² / 8 = 2.11 kN·m.</p>
+<p>Vu = wy·L/2 = 1.057 × 4 / 2 = 2.11 kN.</p>
+<p>Con un templete, el eje débil trabaja como viga continua de dos luces de 2 m: Muy = 0.125 × 0.221 × 2² = 0.111 kN·m (sobre el templete).</p>
+<p><strong>Resistencia a flexión en el eje fuerte.</strong> Se evalúan tres modos y se toma el menor:</p>
+<ul>
+<li>Pandeo local (sección efectiva, F.4.3.3.1.1): el ala comprimida tiene ancho plano w = 37 mm y w/t = 24.7, mayor que 0.328S = 10.1, así que se revisa con la pestaña como rigidizador de borde (F.4.2.4): k = 2.35 y ancho efectivo 36.3 mm. La pestaña se revisa con gradiente de esfuerzos (F.4.2.3.2, k = 0.505). El alma resulta totalmente efectiva. Se = 9 728 mm³, Mn = Se·Fy = 3.36 kN·m y φMn = 0.95 × 3.36 = 3.19 kN·m.</li>
+<li>Pandeo lateral-torsional (F.4.3.3.1.2.1) con Lb = 2.0 m y Cb = 1.30: Fe = 349 MPa, Fc = 278 MPa, φMn = 2.51 kN·m.</li>
+<li>Pandeo distorsional (F.4.3.3.1.4(b), kφ = 0): Lcr = 383 mm, Fd = 531 MPa, λd = 0.81 y φMn = 2.87 kN·m.</li>
+</ul>
+<p>Gobierna el pandeo lateral-torsional: φMnx = 2.51 kN·m.</p>
+<p><strong>Eje débil:</strong> φMny = 0.93 kN·m. <strong>Cortante (F.4.3.3.2.1):</strong> h/t = 58.0, Fv = 199 MPa, φVn = 24.6 kN.</p>
+<p><strong>Verificaciones.</strong></p>
+<ul>
+<li>Flexión eje x: 2.11 / 2.51 = 0.84, cumple.</li>
+<li>Flexión biaxial (F.4.3.5.2.1): 0.84 + 0.111 / 0.925 = 0.96, cumple.</li>
+<li>Cortante: 2.11 / 24.6 = 0.09, cumple.</li>
+<li>Flexión y cortante combinados (F.4.3.3.3.1): 0.66, cumple.</li>
+</ul>
+<p><strong>Deflexión.</strong> Con la carga viva de servicio perpendicular a la cubierta, w = 0.35 × 0.9578 = 0.335 kN/m:</p>
+<p>Δ = 5wL⁴/(384·E·Ie) = 5 × 0.335 × 4000⁴ / (384 × 200 000 × 511 433) = 10.9 mm, menor que L/180 = 22.2 mm, donde Ie es el momento de inercia efectivo a la carga de servicio. Con 0.7 veces la succión, Δ = 13.7 mm, también cumple.</p>
+<p>Los valores calculados a mano coinciden con los de la aplicación con diferencias menores a 0.1 %.</p>
+<h3>4.4 El mismo ejemplo con la cubierta como arriostramiento</h3>
+<p>Si la teja cumple las condiciones del numeral 3.1 y se marca la casilla, el perfil recomendado sigue siendo <strong>PHR C100 x 50 x 1.5 mm</strong>, con relación máxima 0.86.</p>
+<ul>
+<li>Con gravedad no se revisa el pandeo lateral-torsional: φMnx = mínimo(3.19; 2.87) = 2.87 kN·m, gobierna el distorsional.</li>
+<li>Flexión eje x: 2.11 / 2.87 = 0.74. Flexión biaxial: 0.74 + 0.111 / 0.925 = 0.86, cumple.</li>
+<li>Con 0.9D + 1.6W (succión): wy = 0.9 × 0.175 × 0.9578 − 1.6 × 0.60 = −0.809 kN/m y Mux = 0.809 × 4² / 8 = 1.62 kN·m. El perfil no cumple el límite peralte/ancho del ala del método R (100/50 = 2.0, menor que 2.8), así que se usa el pandeo lateral-torsional entre templetes: 1.62 / 2.51 = 0.65, cumple.</li>
+</ul>
+
+<h2>5. Cómo interpretar el resultado</h2>
+<ul>
+<li>Si la relación máxima está entre 0.85 y 1.00, el perfil está bien aprovechado.</li>
+<li>Si ningún perfil cumple, reduzca la luz (más cerchas), reduzca la separación entre correas o agregue templetes.</li>
+<li>El modo que gobierna (local, lateral-torsional, distorsional, biaxial o deflexión) cambia con la luz, la separación y el número de templetes; la memoria indica cuál gobierna en su caso.</li>
+<li>Un templete adicional suele permitir un perfil más liviano. Verifique que el detalle constructivo de templetes sea viable en su proyecto.</li>
+</ul>
+
+<h2>6. Lo que la aplicación no revisa</h2>
+<ul>
+<li>Arrugamiento del alma en los apoyos (NSR-10 F.4.3.3.4). Use un clip o ángulo de apoyo en la cercha.</li>
+<li>Conexiones de la correa a la cercha, diseño de templetes y su anclaje.</li>
+<li>Perforaciones del alma: según la ficha técnica de Acesco, los perfiles desde 120 mm se suministran perforados, lo que reduce la resistencia a cortante (F.4.3.3.2.2).</li>
+<li>La restricción rotacional que aporta la teja al ala comprimida: entra en el pandeo distorsional solo si usted ingresa la rigidez kφ; con kφ = 0 el resultado es conservador.</li>
+<li>Los anclajes de la cubierta que exige NSR-10 F.4.4.6.3.1 cuando usted marca la casilla de arriostramiento, ni el desplazamiento lateral del ala superior entre anclajes.</li>
+<li>El cálculo de las presiones de viento: debe hacerlo usted con NSR-10 B.6 e ingresar el resultado.</li>
+</ul>
+<p>Esta herramienta es académica y no reemplaza el diseño firmado por un ingeniero civil con matrícula profesional.</p>
+
+<h2>7. Preguntas frecuentes</h2>
+<p><strong>¿Por qué la carga viva se aplica sobre la superficie inclinada?</strong> NSR-10 da la carga viva de cubierta por m² de proyección horizontal; aplicarla sobre la superficie inclinada da una carga algo mayor, del lado seguro.</p>
+<p><strong>¿Por qué mi resultado difiere del manual de Acesco o de Arquimet?</strong> En el ejemplo 3.1 del manual de Acesco (C220 x 80 x 1.5) el pandeo distorsional da φMn = 8.58 kN·m en el manual y 8.50 kN·m en la aplicación. Las diferencias mayores vienen de las combinaciones de carga que use cada programa y de si se considera que la cubierta arriostra lateralmente el ala comprimida; la aplicación lo considera solo si usted marca esa casilla (numeral 3.1).</p>
+<p><strong>¿Puedo cambiar el acero?</strong> No. La aplicación usa Fy = 345 MPa, el valor mínimo para Grado 50 que indica la ficha técnica de perfiles de Acesco de 2025.</p>
+</main>
+</body>
+</html>

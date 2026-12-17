@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correas de cubierta con perfiles Acesco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141414,#f1ece9);--mut:light-dark(#5d5d5d,#b3aba6);--line:light-dark(#dcdcdc,#3a302c);--panel:light-dark(#f4f4f2,#1d1613);--acc:#ff4a1c;--ok:light-dark(#17703a,#5fd08b);--bad:light-dark(#c2240b,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:14px}h3{font-size:21px;margin:18px 0 8px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--acc);color:#120d0b;padding:26px 0 22px}
+header p{margin:6px 0 0;max-width:820px;font-size:17px}
+.hdr-link a{color:#120d0b;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+header small{display:block;margin-top:8px;font-size:13px}
+.main{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;padding:26px 0}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+form fieldset{border:0;border-top:2px solid var(--ink);margin:0 0 16px;padding:10px 0 0}
+legend{font-weight:700;font-size:15px;padding:0 6px 0 0}
+label{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:8px;font-size:14px;margin:7px 0}
+label.full{grid-template-columns:minmax(0,1fr)}
+label.chk{grid-template-columns:20px minmax(0,1fr)}
+label.chk input{width:18px;height:18px;margin:0}
+input,select{font:inherit;font-size:16px;padding:8px 9px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input:focus,select:focus,button:focus{outline:3px solid var(--acc);outline-offset:1px}
+.hint{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.warn{color:var(--bad);font-size:13px;margin:4px 0}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.sec{background:transparent;color:var(--ink)}
+.res-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:640px){.res-top{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,48px);line-height:1.02}
+.tag{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:3px}
+.tag.ok{background:var(--ok);color:var(--bg)}.tag.bad{background:var(--bad);color:var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.facts div{border-top:1px solid var(--line);padding-top:6px}.facts b{display:block;font-size:22px}.facts span{font-size:13px;color:var(--mut)}
+svg text{font-family:"Instrument Sans",sans-serif;fill:currentColor}
+.bars{margin-top:8px}.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar .tr{height:14px;background:var(--panel);border-radius:2px;position:relative;overflow:hidden}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--ink)}.bar .tr i.over{background:var(--bad)}
+.bar .tr::after{content:"";position:absolute;left:calc(100%/1.25);top:-2px;bottom:-2px;border-left:2px dashed var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+tr.sel td{background:var(--panel);font-weight:700}
+tr.pick{cursor:pointer}tr.pick:hover td{background:var(--panel)}
+.ok-t{color:var(--ok);font-weight:700}.bad-t{color:var(--bad);font-weight:700}
+section.band{border-top:6px solid var(--ink);padding:22px 0}
+.memo-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+#memo{background:var(--panel);padding:20px;border-radius:4px}
+#memo h2{font-size:26px}#memo h3{font-size:19px}
+#memo table{margin:6px 0 12px}
+#memo p{margin:6px 0;max-width:900px}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;white-space:pre-wrap;background:var(--bg);padding:8px 10px;border-left:3px solid var(--acc);margin:6px 0}
+#msg{font-size:14px;color:var(--mut);min-height:20px}
+footer{background:var(--ink);color:var(--bg);padding:22px 0;font-size:14px}
+footer a{color:var(--bg)}
+footer ul{padding-left:18px;margin:6px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.bar{grid-template-columns:110px minmax(0,1fr) 46px}}
+@media print{header,form,.memo-actions,footer,#resumen,#tabla{display:none}#memo{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Correas de cubierta con perfiles Acesco</h1>
+<p>Diseño LRFD de correas en perfil C de lámina formada en frío (PHR Grado 50) según NSR-10 Título B y Título F, capítulo F.4. Ingrese los datos de su cubierta; la aplicación evalúa todo el catálogo, recomienda el perfil más liviano que cumple y arma la memoria de cálculo.</p>
+<small>Construcción y Diseño Estructural II (17146) · Facultad de Arquitectura · Universidad del Atlántico · Herramienta académica: no reemplaza la revisión de un ingeniero.</small>
+<p class="hdr-link"><a href="instructivo.html">Instructivo de uso y ejemplo resuelto</a></p>
+</div></header>
+
+<div class="wrap main">
+<form id="f" autocomplete="off">
+<fieldset><legend>Proyecto</legend>
+<label class="full">Estudiante<input id="est" value=""></label>
+<label class="full">Proyecto<input id="proy" value="Vivienda unifamiliar"></label>
+<label class="full">Ciudad<input id="ciu" value="Barranquilla"></label>
+</fieldset>
+<fieldset><legend>Geometría</legend>
+<label>Luz de la correa L (m)<input id="L" type="number" step="0.05" min="1" max="12" value="4.0"></label>
+<label>Separación entre correas s (m)<input id="s" type="number" step="0.05" min="0.3" max="3" value="1.0"></label>
+<label>Pendiente de la cubierta (%)<input id="pend" type="number" step="1" min="0" max="120" value="30"></label>
+<p class="hint" id="ang"></p>
+<label>Templetes (tensores) por luz<select id="nT"><option value="0">0 (sin templetes)</option><option value="1" selected>1 (a L/2)</option><option value="2">2 (a L/3)</option></select></label>
+</fieldset>
+<fieldset><legend>Cargas (kN/m² de cubierta)</legend>
+<label>Peso de la teja o lámina<input id="Dc" type="number" step="0.01" min="0" value="0.10"></label>
+<label>Otras cargas muertas (cielo raso, instalaciones)<input id="Do" type="number" step="0.01" min="0" value="0.05"></label>
+<p class="hint">El peso propio de la correa se suma automáticamente con el peso del catálogo.</p>
+<label>Carga viva de cubierta Lr<input id="Lr" type="number" step="0.01" min="0" value="0.35"></label>
+<p class="hint" id="lrHint"></p>
+<label>Granizo G<input id="G" type="number" step="0.05" min="0" value="0"></label>
+<p class="hint">Solo por encima de 2000 m s.n.m.: 1.0 kN/m², o 0.5 kN/m² con pendiente mayor de 15° (NSR-10 B.4.8.3).</p>
+<label>Viento: presión hacia la cubierta Wp<input id="Wp" type="number" step="0.05" min="0" value="0.40"></label>
+<label>Viento: succión Ws<input id="Ws" type="number" step="0.05" min="0" value="0.60"></label>
+<p class="hint">Presiones netas de componentes y revestimientos calculadas según NSR-10 B.6. Mínimo 0.40 kN/m² (B.6.1.3.2).</p>
+<p class="warn" id="wWarn"></p>
+</fieldset>
+<fieldset><legend>Criterios</legend>
+<label>Límite de deflexión<select id="lim"><option value="180" selected>L/180 (no soporta cielo raso)</option><option value="240">L/240 (cielo raso no frágil)</option><option value="360">L/360 (cielo raso frágil)</option></select></label>
+<label>Rigidez rotacional de la cubierta kφ (N·mm/mm/rad)<input id="kphi" type="number" step="10" min="0" value="0"></label>
+<p class="hint">Restricción que la teja o lámina da al ala comprimida contra el pandeo distorsional (NSR-10 F.4.3.3.1.4(b)). Use 0 si no tiene un valor de ensayo o del fabricante de la cubierta; con 0 el cálculo es conservador.</p>
+<label class="chk"><input id="arr" type="checkbox"><span>La cubierta arriostra lateralmente el ala superior de la correa</span></label>
+<p class="hint">Márquelo solo si la cubierta es un tablero metálico o panel fijado al ala superior de forma que impida su desplazamiento lateral, con anclajes en cada vano según NSR-10 F.4.4.6.3.1 (F.4.4.3.2). Con carga de gravedad no se revisa entonces el pandeo lateral-torsional; con succión se usa el método R de F.4.4.6.1.1 cuando el perfil cumple sus límites.</p>
+<label>Perfil para la memoria<select id="sel"><option value="auto">Recomendado (automático)</option></select></label>
+</fieldset>
+<button type="submit">Calcular</button>
+</form>
+
+<div>
+<div id="resumen"></div>
+<h3>Todos los perfiles del catálogo</h3>
+<p class="hint">Relación demanda/capacidad máxima de cada perfil (cumple si es ≤ 1.00). Toque una fila para ver su memoria.</p>
+<div class="scroll" id="tabla"></div>
+</div>
+</div>
+
+<section class="band"><div class="wrap">
+<h2>Memoria de cálculo</h2>
+<div class="memo-actions">
+<button type="button" id="bCopy">Copiar memoria</button>
+<button type="button" class="sec" id="bDoc" hidden>Descargar Word (.doc)</button>
+<button type="button" class="sec" id="bHtml" hidden>Descargar HTML (abre en Word)</button>
+<button type="button" class="sec" id="bPrint" hidden>Imprimir o guardar PDF</button>
+</div>
+<p id="msg">"Copiar memoria" copia el documento con su formato; péguelo en Word o Google Docs.</p>
+<div id="memo"></div>
+</div></section>
+
+<footer><div class="wrap">
+<b>Fuentes</b>
+<ul>
+<li>Propiedades de los perfiles: Acesco, Manual técnico Perfiles C y Z Grado 50, Tabla 14 (perfiles PHR), consultado el 15 de diciembre de 2026: <a href="https://www.acesco.com.co/wp-content/uploads/2019/01/perfiles-c-y-z-grado-50-manual-tecnico.pdf">manual técnico</a>. Dimensiones verificadas con la Ficha técnica de perfiles Acesco, actualización No. 12, marzo de 2025: <a href="https://www.acesco.com.co/descargas/fichastecnicas/ficha-tecnica-perfiles.pdf">ficha técnica</a>.</li>
+<li>Cargas y combinaciones: NSR-10 Título B (B.2.4.2, Tabla B.4.2.1-2, B.4.8.3, B.6.1.3.2).</li>
+<li>Diseño: NSR-10 Título F, capítulo F.4 (numerales F.4.2.2.1, F.4.2.2.3, F.4.2.3.1, F.4.2.3.2, F.4.2.4, F.4.3.3.1.1, F.4.3.3.1.2.1, F.4.3.3.1.4(b), F.4.3.3.2.1, F.4.3.3.3.1 y F.4.3.5.2.1), cotejados con el texto del reglamento. Fy = 345 MPa (Grado 50) según la ficha técnica de Acesco.</li>
+<li>Límites de deflexión de referencia: IBC, Tabla 1604.3 (miembros de cubierta).</li>
+</ul>
+Herramienta académica. El software oficial de Acesco para este tipo de cálculo es Arquimet; esta aplicación es independiente y no lo reproduce.
+</div></footer>
+
+<script>
+// [ref,t,A,B,C,peso_kgf_m,area_mm2,Ix,Sx,rx,Iy,Sy,ry,J,xcent_desde_eje_alma]
+const CATALOGO_RAW=[["C100x50", 3.0, 100.0, 50.0, 15.0, 5.06, 620.52, 952813.0, 19056.0, 39.185, 198665.0, 6029.0, 17.893, 1861.6, 17.047], ["C100x50", 2.5, 100.0, 50.0, 15.0, 4.22, 523.17, 813385.0, 16268.0, 39.43, 171906.0, 5218.0, 18.127, 1089.9, 17.056], ["C100x50", 2.0, 100.0, 50.0, 15.0, 3.38, 423.4, 666448.0, 13329.0, 39.674, 142748.0, 4334.0, 18.362, 564.53, 17.064], ["C100x50", 1.5, 100.0, 50.0, 15.0, 2.53, 321.19, 511822.0, 10236.0, 39.919, 111085.0, 3374.0, 18.597, 240.89, 17.073], ["C120x60", 3.0, 120.0, 60.0, 15.0, 6.12, 740.52, 1671544.0, 27859.0, 47.511, 335164.0, 8298.0, 21.275, 2221.6, 19.609], ["C120x60", 2.5, 120.0, 60.0, 15.0, 5.1, 623.17, 1421339.0, 23689.0, 47.758, 288454.0, 7143.0, 21.515, 1298.3, 19.62], ["C120x60", 2.0, 120.0, 60.0, 15.0, 4.08, 503.4, 1160070.0, 19334.0, 48.005, 238253.0, 5902.0, 21.755, 671.2, 19.63], ["C120x60", 1.5, 120.0, 60.0, 15.0, 3.06, 381.19, 887521.0, 14792.0, 48.252, 184436.0, 4570.0, 21.996, 285.9, 19.641], ["C150x50", 3.0, 150.0, 50.0, 17.0, 6.31, 782.52, 2536912.0, 33825.0, 56.938, 242032.0, 6827.0, 17.587, 2347.6, 14.549], ["C150x50", 2.5, 150.0, 50.0, 17.0, 5.26, 658.17, 2154637.0, 28728.0, 57.216, 209069.0, 5895.0, 17.823, 1371.2, 14.535], ["C150x50", 2.0, 150.0, 50.0, 17.0, 4.21, 531.4, 1756495.0, 23420.0, 57.493, 173314.0, 4885.0, 18.06, 708.5, 14.522], ["C150x50", 1.5, 150.0, 50.0, 17.0, 3.16, 402.19, 1342224.0, 17896.0, 57.769, 134651.0, 3794.0, 18.297, 301.6, 14.509], ["C160x60", 3.0, 160.0, 60.0, 20.0, 7.16, 890.52, 3400208.0, 42503.0, 61.792, 418866.0, 10088.0, 21.688, 2671.6, 18.479], ["C160x60", 2.5, 160.0, 60.0, 20.0, 5.97, 748.17, 2881149.0, 36014.0, 62.056, 359557.0, 8658.0, 21.922, 1558.7, 18.472], ["C160x60", 2.0, 160.0, 60.0, 20.0, 4.77, 603.4, 2343414.0, 29293.0, 62.319, 296234.0, 7132.0, 22.157, 804.5, 18.465], ["C160x60", 1.5, 160.0, 60.0, 20.0, 3.58, 456.19, 1786715.0, 22334.0, 62.583, 228757.0, 5507.0, 22.393, 342.1, 18.459], ["C203x67", 3.0, 203.0, 67.0, 19.0, 8.43, 1055.5, 6377136.0, 62829.0, 77.73, 579848.0, 11954.0, 23.44, 3166.6, 18.49], ["C203x67", 2.5, 203.0, 67.0, 19.0, 7.03, 885.67, 5389788.0, 53101.0, 78.01, 496620.0, 10235.0, 23.68, 1845.2, 18.48], ["C203x67", 2.0, 203.0, 67.0, 19.0, 5.62, 713.4, 4372715.0, 43081.0, 78.29, 408242.0, 8412.0, 23.92, 951.2, 18.47], ["C203x67", 1.5, 203.0, 67.0, 19.0, 4.22, 538.69, 3325560.0, 32764.0, 78.57, 314554.0, 6479.0, 24.16, 404.0, 18.45], ["C220x80", 3.0, 220.0, 80.0, 20.0, 9.56, 1190.5, 8690372.0, 79003.0, 85.44, 943603.0, 16421.0, 28.15, 3571.6, 22.54], ["C220x80", 2.5, 220.0, 80.0, 20.0, 7.97, 998.17, 7333024.0, 66664.0, 85.71, 804923.0, 14006.0, 28.4, 2079.5, 22.53], ["C220x80", 2.0, 220.0, 80.0, 20.0, 6.37, 803.4, 5939783.0, 53998.0, 85.98, 659059.0, 11467.0, 28.64, 1071.2, 22.52], ["C220x80", 1.5, 220.0, 80.0, 20.0, 4.78, 606.19, 4510252.0, 41002.0, 86.26, 505823.0, 8800.0, 28.89, 454.6, 22.52], ["C254x67", 3.0, 254.0, 67.0, 18.0, 9.56, 1202.5, 10830953.0, 85283.0, 94.9, 603975.0, 11865.0, 22.41, 3607.6, 16.1], ["C254x67", 2.5, 254.0, 67.0, 18.0, 7.97, 1008.2, 9140007.0, 71969.0, 95.21, 517490.0, 10160.0, 22.66, 2100.4, 16.07], ["C254x67", 2.0, 254.0, 67.0, 18.0, 6.37, 811.4, 7403970.0, 58299.0, 95.52, 425564.0, 8350.0, 22.9, 1081.9, 16.04], ["C254x67", 1.5, 254.0, 67.0, 18.0, 4.78, 612.19, 5622388.0, 44271.0, 95.83, 328026.0, 6433.0, 23.15, 459.1, 16.01], ["C305x80", 3.0, 305.0, 80.0, 25.0, 11.73, 1475.5, 19389458.0, 127144.0, 114.63, 1141419.0, 19036.0, 27.81, 4427.0, 20.04], ["C305x80", 2.5, 305.0, 80.0, 25.0, 9.77, 1235.7, 16323594.0, 107040.0, 114.94, 972436.0, 16210.0, 28.05, 2574.0, 20.01], ["C305x80", 2.0, 305.0, 80.0, 25.0, 7.82, 993.4, 13192153.0, 86506.0, 115.24, 795229.0, 13249.0, 28.29, 1324.5, 19.98], ["C305x80", 1.5, 305.0, 80.0, 25.0, 5.86, 748.69, 9994609.0, 65538.0, 115.54, 609596.0, 10151.0, 28.53, 561.5, 19.95], ["C355x110", 3.0, 355.0, 110.0, 25.0, 14.25, 1805.5, 33554588.0, 189040.0, 136.32, 2613640.0, 31830.0, 38.05, 5417.0, 27.89], ["C355x110", 2.5, 355.0, 110.0, 25.0, 11.87, 1510.7, 28195212.0, 158846.0, 136.62, 2215429.0, 26975.0, 38.3, 3147.0, 27.87], ["C355x110", 2.0, 355.0, 110.0, 25.0, 9.5, 1213.4, 22743454.0, 128132.0, 136.91, 1802626.0, 21944.0, 38.54, 1618.0, 27.85]];
+
+// Motor de cálculo de correas en perfil C de lámina formada en frío (Acesco PHR Grado 50)
+// NSR-10 Título B (cargas, combinaciones B.2.4.2) y Título F.4 (base AISI S100-07, LRFD).
+// Unidades internas: N, mm, MPa.
+const MAT = { E: 200000, mu: 0.3, Fy: 345, Rin: 5 };
+MAT.G = MAT.E / (2 * (1 + MAT.mu));
+
+function buildCatalog(raw) {
+  return raw.map(r => {
+    const p = { ref: r[0], t: r[1], A: r[2], B: r[3], C: r[4], peso: r[5], area: r[6], Ix: r[7], Sx: r[8], rx: r[9],
+      Iy: r[10], Sy: r[11], ry: r[12], J: r[13], xcentTabla: r[14] };
+    p.nombre = `PHR ${p.ref.replace('x', ' x ')} x ${p.t.toFixed(1)} mm`;
+    Object.assign(p, torsion(p));
+    return p;
+  });
+}
+
+// ---------- Geometría de línea media con esquinas redondeadas ----------
+function dims(p) {
+  const t = p.t, R = MAT.Rin, r = R + t / 2;
+  return { t, R, r, yt: p.A / 2 - t / 2, xf: p.B - t, hw: p.A - 2 * (R + t), wf: p.B - 2 * (R + t), dl: p.C - (R + t) };
+}
+// Lista de segmentos rectos (x1,y1,x2,y2); eje x = horizontal, origen en eje del alma, y=0 a media altura.
+function arcSegs(cx, cy, r, a0, a1, n = 8) {
+  const s = [];
+  for (let i = 0; i < n; i++) {
+    const b0 = a0 + (a1 - a0) * i / n, b1 = a0 + (a1 - a0) * (i + 1) / n;
+    s.push([cx + r * Math.cos(b0), cy + r * Math.sin(b0), cx + r * Math.cos(b1), cy + r * Math.sin(b1)]);
+  }
+  return s;
+}
+function corners(d) {
+  const { r, yt, xf } = d;
+  return [].concat(
+    arcSegs(xf - r, -yt + r, r, 0, -Math.PI / 2), arcSegs(r, -yt + r, r, -Math.PI / 2, -Math.PI),
+    arcSegs(r, yt - r, r, Math.PI, Math.PI / 2), arcSegs(xf - r, yt - r, r, Math.PI / 2, 0));
+}
+function fullSegs(p) {
+  const d = dims(p), { r, yt, xf } = d, A = p.A, C = p.C;
+  return [
+    [xf, -A / 2 + C, xf, -yt + r], // labio inferior
+    [xf - r, -yt, r, -yt],         // ala inferior
+    [0, -yt + r, 0, yt - r],       // alma
+    [r, yt, xf - r, yt],           // ala superior
+    [xf, yt - r, xf, A / 2 - C],   // labio superior
+  ].concat(corners(d));
+}
+function segProps(segs, t) {
+  let A = 0, Sx = 0, Sy = 0;
+  for (const [x1, y1, x2, y2] of segs) { const L = Math.hypot(x2 - x1, y2 - y1); A += L * t; Sx += L * t * (x1 + x2) / 2; Sy += L * t * (y1 + y2) / 2; }
+  const xc = Sx / A, yc = Sy / A;
+  let Ix = 0, Iy = 0;
+  for (const [a1, b1, a2, b2] of segs) {
+    const L = Math.hypot(a2 - a1, b2 - b1), x1 = a1 - xc, x2 = a2 - xc, y1 = b1 - yc, y2 = b2 - yc;
+    Ix += t * L * (y1 * y1 + y1 * y2 + y2 * y2) / 3; Iy += t * L * (x1 * x1 + x1 * x2 + x2 * x2) / 3;
+  }
+  return { A, xc, yc, Ix, Iy };
+}
+// Propiedades torsionales con coordenada sectorial (sección abierta de pared delgada)
+function torsion(p) {
+  const d = dims(p), t = p.t;
+  // polilínea ordenada desde punta de labio inferior hasta punta de labio superior
+  const { r, yt, xf } = d, A = p.A, C = p.C, pts = [[xf, -A / 2 + C]];
+  const addArc = (cx, cy, a0, a1) => { for (let i = 0; i <= 8; i++) { const b = a0 + (a1 - a0) * i / 8; pts.push([cx + r * Math.cos(b), cy + r * Math.sin(b)]); } };
+  addArc(xf - r, -yt + r, 0, -Math.PI / 2); addArc(r, -yt + r, -Math.PI / 2, -Math.PI);
+  addArc(r, yt - r, Math.PI, Math.PI / 2); addArc(xf - r, yt - r, Math.PI / 2, 0);
+  pts.push([xf, A / 2 - C]);
+  const segs = []; for (let i = 0; i < pts.length - 1; i++) segs.push([...pts[i], ...pts[i + 1]]);
+  const g = segProps(segs, t);
+  let w = [0];
+  segs.forEach(([a1, b1, a2, b2], k) => { const x1 = a1 - g.xc, y1 = b1 - g.yc, x2 = a2 - g.xc, y2 = b2 - g.yc; w.push(w[k] + (x1 * y2 - x2 * y1)); });
+  let Iw = 0, Ixw = 0, Iyw = 0, Iww = 0, Lt = 0;
+  segs.forEach(([a1, b1, a2, b2], k) => {
+    const L = Math.hypot(a2 - a1, b2 - b1), x1 = a1 - g.xc, y1 = b1 - g.yc, x2 = a2 - g.xc, y2 = b2 - g.yc, w1 = w[k], w2 = w[k + 1];
+    Lt += L; Iw += t * L * (w1 + w2) / 2;
+    Ixw += t * L * (2 * x1 * w1 + x1 * w2 + x2 * w1 + 2 * x2 * w2) / 6;
+    Iyw += t * L * (2 * y1 * w1 + y1 * w2 + y2 * w1 + 2 * y2 * w2) / 6;
+    Iww += t * L * (w1 * w1 + w1 * w2 + w2 * w2) / 3;
+  });
+  const xsc = Iyw / g.Ix; // Ixy = 0 por simetría
+  const Cw = Iww - Iw * Iw / g.A - xsc * Iyw;
+  const xo = xsc;           // distancia centroide - centro de corte (negativa: centro de corte al otro lado del alma)
+  const ro = Math.sqrt(p.rx * p.rx + p.ry * p.ry + xo * xo);
+  return { Cw, xo, ro, xcGeom: g.xc, AGeom: g.A, IxGeom: g.Ix, IyGeom: g.Iy, JGeom: Lt * t ** 3 / 3, mAlma: xsc + g.xc };
+}
+
+// ---------- Anchos efectivos (NSR-10 F.4 / AISI S100-07 cap. B) ----------
+function effWidth(w, t, f, k) { // B2.1
+  if (f <= 0 || w <= 0) return { b: w, lam: 0, rho: 1 };
+  const lam = (1.052 / Math.sqrt(k)) * (w / t) * Math.sqrt(f / MAT.E);
+  const rho = lam <= 0.673 ? 1 : Math.min(1, (1 - 0.22 / lam) / lam);
+  return { b: rho * w, lam, rho };
+}
+function edgeStiffened(w, t, f, dFlat, Dtot, fLip, psiLip = 1) { // F.4.2.4 elemento con rigidizador de borde (labio simple a 90°)
+  const S = 1.28 * Math.sqrt(MAT.E / f), wt = w / t;
+  // F.4.2.3.2: labio no rigidizado con gradiente (ambos bordes en compresión, esfuerzo decreciente hacia el borde libre)
+  const kLip = 0.578 / (psiLip + 0.34);
+  const lip = effWidth(dFlat, t, fLip, kLip); lip.k = kLip; lip.psi = psiLip;
+  if (wt <= 0.328 * S) return { S, wt, Ia: 0, Is: NaN, RI: 1, n: NaN, k: 4, b: w, ds: lip.b, dsp: lip.b, kLip, psiLip, lam: 0, rho: 1, caso: 'w/t <= 0.328S: totalmente efectivo' };
+  const Ia = Math.min(399 * t ** 4 * Math.pow(wt / S - 0.328, 3), t ** 4 * (115 * wt / S + 5));
+  const Is = Math.pow(dFlat, 3) * t / 12;
+  const RI = Math.min(Is / Ia, 1);
+  const n = Math.max(0.582 - wt / (4 * S), 1 / 3);
+  const Dw = Dtot / w;
+  let k;
+  if (Dw <= 0.25) k = Math.min(3.57 * Math.pow(RI, n) + 0.43, 4);
+  else k = Math.min((4.82 - 5 * Dw) * Math.pow(RI, n) + 0.43, 4); // válido hasta D/w = 0.8
+  const e = effWidth(w, t, f, k);
+  return { S, wt, Ia, Is, RI, n, Dw, k, b: e.b, lam: e.lam, rho: e.rho, dsp: lip.b, ds: lip.b * RI, kLip, psiLip, caso: 'w/t > 0.328S' };
+}
+function gradientElement(w, t, f1, f2, h0b0) { // B2.3, f1 compresión (+), f2 con signo (+ compresión, - tensión)
+  const psiS = f2 / f1;                     // con signo
+  const k = 4 + 2 * Math.pow(1 - psiS, 3) + 2 * (1 - psiS);
+  const e = effWidth(w, t, f1, k);
+  const be = e.b, psi = Math.abs(psiS);
+  let b1, b2;
+  if (psiS < 0) {
+    b1 = be / (3 + psi);
+    if (h0b0 <= 4) b2 = psi > 0.236 ? be / 2 : be - b1; else b2 = be / (1 + psi) - b1;
+  } else { b1 = be / (3 - psiS); b2 = be - b1; }
+  return { psi: psiS, k, be, b1, b2, lam: e.lam, rho: e.rho };
+}
+
+// ---------- Sección efectiva eje fuerte (compresión en ala superior) ----------
+// fc = esfuerzo de compresión en la fibra extrema superior (cara exterior). Devuelve Ie, yNA, etc.
+function effStrong(p, fc) {
+  const d = dims(p), { t, r, yt, xf, hw, wf, dl } = d, A = p.A, C = p.C;
+  let yna = 0, res;
+  for (let it = 0; it < 50; it++) {
+    const f = y => fc * (y - yna) / (A / 2 - yna);
+    const fl = edgeStiffened(wf, t, f(yt), dl, C, f(yt - r), (A / 2 - C) / (yt - r)); // psi del labio con la sección bruta
+    const web = gradientElement(hw, t, f(yt - r), f(-(yt - r)), A / p.B);
+    const segs = corners(d).slice();
+    segs.push([xf, -A / 2 + C, xf, -yt + r], [xf - r, -yt, r, -yt]); // labio y ala inferiores (tensión)
+    // ala superior efectiva (posición irrelevante para Ix)
+    segs.push([r, yt, r + fl.b, yt]);
+    // labio superior efectivo: tramo ds junto a la esquina
+    segs.push([xf, yt - r, xf, yt - r - Math.min(fl.ds, dl)]);
+    // alma
+    const ytop = yt - r, hc = ytop - yna;
+    let webEff = 'total';
+    if (hc > 0 && web.b1 + web.b2 < hc) {
+      segs.push([0, ytop, 0, ytop - web.b1]);
+      segs.push([0, yna + web.b2, 0, -(yt - r)]);
+      webEff = 'parcial';
+    } else segs.push([0, -(yt - r), 0, ytop]);
+    const g = segProps(segs, t);
+    res = { fl, web, webEff, Ae: g.A, yna: g.yc, Ie: g.Ix, yc: A / 2 - g.yc, ytens: A / 2 + g.yc };
+    if (Math.abs(g.yc - yna) < 1e-4) break;
+    yna = g.yc;
+  }
+  res.Se_c = res.Ie / res.yc; res.Se_t = res.Ie / res.ytens;
+  return res;
+}
+// Mn por resistencia de sección (C3.1.1, procedimiento I: inicio de fluencia)
+function strongSectionStrength(p) {
+  let fc = MAT.Fy, e;
+  for (let it = 0; it < 30; it++) {
+    e = effStrong(p, fc);
+    const ft = fc * e.ytens / e.yc;
+    if (ft <= MAT.Fy * (1 + 1e-6)) break;
+    fc = MAT.Fy * e.yc / e.ytens;
+  }
+  const Mn = e.Ie / Math.max(e.yc, e.ytens) * MAT.Fy;
+  return { ...e, fc, Se: Mn / MAT.Fy, Mn };
+}
+function serviceIe(p, Ms) { // C3.1.1 procedimiento I para deflexiones: Ie al esfuerzo de servicio
+  if (Ms <= 0) return { Ie: p.Ix, fc: 0 };
+  let fc = Ms * (p.A / 2) / p.Ix, e;
+  for (let it = 0; it < 40; it++) { e = effStrong(p, Math.min(fc, MAT.Fy)); const fn = Ms * e.yc / e.Ie; if (Math.abs(fn - fc) < 0.01) { fc = fn; break; } fc = fn; }
+  return { Ie: Math.min(e.Ie, p.Ix), fc };
+}
+
+// ---------- Sección efectiva eje débil ----------
+// caso 'alma': alma en compresión; caso 'labios': labios en compresión.
+function effWeak(p, fc, caso) {
+  const d = dims(p), { t, r, yt, xf, hw, wf, dl } = d, A = p.A, C = p.C;
+  const xmin = -t / 2, xmax = xf + t / 2;
+  let xna = p.xcGeom, res;
+  for (let it = 0; it < 60; it++) {
+    const f = caso === 'alma' ? (x => fc * (xna - x) / (xna - xmin)) : (x => fc * (x - xna) / (xmax - xna));
+    const segs = corners(d).slice(); let det = {};
+    if (caso === 'alma') {
+      const fw = effWidth(hw, t, f(0), 4); // B2.1 alma uniformemente comprimida
+      segs.push([0, -fw.b / 2, 0, fw.b / 2]);
+      const fl = gradientElement(wf, t, f(r), f(xf - r), 1); // B2.3 alas con gradiente
+      const xc0 = r, xlen = wf, xcomp = Math.min(Math.max(xna - xc0, 0), xlen);
+      for (const yy of [yt, -yt]) {
+        if (fl.b1 + fl.b2 >= xcomp || f(xf - r) > 0 && fl.b1 + fl.b2 >= xlen) segs.push([xc0, yy, xc0 + xlen, yy]);
+        else if (f(xf - r) > 0) { segs.push([xc0, yy, xc0 + fl.b1, yy], [xc0 + xlen - fl.b2, yy, xc0 + xlen, yy]); }
+        else { segs.push([xc0, yy, xc0 + fl.b1, yy], [xc0 + xcomp - fl.b2, yy, xc0 + xlen, yy]); }
+      }
+      segs.push([xf, -A / 2 + C, xf, -yt + r], [xf, yt - r, xf, A / 2 - C]); // labios en tensión
+      det = { alma: fw, alas: fl };
+    } else {
+      segs.push([0, -(yt - r), 0, yt - r]); // alma en tensión
+      const fl = edgeStiffened(wf, t, f(xf - r), dl, C, f(xf)); // B4 con esfuerzo máximo (conservador)
+      const xcomp = Math.min(Math.max((xf - r) - xna, 0), wf);
+      const inef = Math.min(wf - fl.b, xcomp);
+      for (const yy of [yt, -yt]) segs.push([r, yy, xf - r - inef, yy]); // se descuenta lo inefectivo en el extremo comprimido (conservador)
+      const ds = Math.min(fl.ds, dl);
+      segs.push([xf, yt - r, xf, yt - r - ds], [xf, -yt + r, xf, -yt + r + ds]);
+      det = { alas: fl };
+    }
+    const g = segProps(segs, t);
+    res = { det, Ie: g.Iy, xna: g.xc, cComp: caso === 'alma' ? g.xc - xmin : xmax - g.xc, cTens: caso === 'alma' ? xmax - g.xc : g.xc - xmin };
+    if (Math.abs(g.xc - xna) < 1e-4) break;
+    xna = g.xc;
+  }
+  return res;
+}
+function weakStrength(p) {
+  const out = {};
+  for (const caso of ['alma', 'labios']) {
+    let fc = MAT.Fy, e;
+    for (let it = 0; it < 30; it++) { e = effWeak(p, fc, caso); const ft = fc * e.cTens / e.cComp; if (ft <= MAT.Fy * (1 + 1e-6)) break; fc = MAT.Fy * e.cComp / e.cTens; }
+    out[caso] = { ...e, fc, Mn: e.Ie / Math.max(e.cComp, e.cTens) * MAT.Fy };
+  }
+  out.Mn = Math.min(out.alma.Mn, out.labios.Mn);
+  out.phi = 0.90;
+  return out;
+}
+
+// ---------- Pandeo lateral-torsional (C3.1.2.1) ----------
+function ltb(p, Lb, Cb) {
+  const { E, G, Fy } = MAT;
+  const sey = Math.PI ** 2 * E / Math.pow(Lb / p.ry, 2);
+  const st = (G * p.J + Math.PI ** 2 * E * p.Cw / (Lb * Lb)) / (p.area * p.ro * p.ro);
+  const Fe = Cb * p.ro * p.area * Math.sqrt(sey * st) / p.Sx;
+  let Fc;
+  if (Fe >= 2.78 * Fy) Fc = Fy; else if (Fe > 0.56 * Fy) Fc = (10 / 9) * Fy * (1 - 10 * Fy / (36 * Fe)); else Fc = Fe;
+  const e = effStrong(p, Fc);
+  const Sc = e.Ie / e.yc;
+  return { sey, st, Fe, Fc, Sc, Mn: Sc * Fc, Cb, Lb };
+}
+// ---------- Pandeo distorsional (F.4.3.3.1.4(b), beta = 1.0) ----------
+// Propiedades de la aleta en compresión + pestaña simple a 90° (línea media, esquina recta):
+// b = B - t, d = C - t/2. (xo - hx) = distancia de la unión aleta-alma al centro de cortante de la aleta = b;
+// |hx| = distancia en x de la unión al centroide; yo = -(distancia en y de la unión al centroide).
+function flangeProps(p) {
+  const t = p.t, b = p.B - t, d = p.C - t / 2;
+  return { b, d, Af: (b + d) * t, Jf: (b + d) * t ** 3 / 3,
+    Ixf: t * (t * t * b * b + 4 * b * d ** 3 + t * t * b * d + d ** 4) / (12 * (b + d)),
+    Iyf: t * (b ** 4 + 4 * d * b ** 3) / (12 * (b + d)),
+    Ixyf: t * b * b * d * d / (4 * (b + d)), Cwf: 0,
+    xo: b * b / (2 * (b + d)), hx: -(b * b + 2 * d * b) / (2 * (b + d)), yo: -d * d / (2 * (b + d)) };
+}
+function distortional(p, Lm, kphi = 0) {
+  const { E, mu, G, Fy } = MAT, ho = p.A, t = p.t, f = flangeProps(p), a = f.xo - f.hx, xi = 2; // flexión pura: xi_web = 2
+  const Lcr = Math.pow(4 * Math.PI ** 4 * ho * (1 - mu * mu) / t ** 3 * (f.Ixf * a * a + f.Cwf - f.Ixyf ** 2 / f.Iyf * a * a) + Math.PI ** 4 * ho ** 4 / 720, 0.25); // F.4.3.3-39
+  const L = Math.min(Lcr, Lm || Lcr), pL = Math.PI / L, r = L / ho;
+  const kfe = pL ** 4 * (E * f.Ixf * a * a + E * f.Cwf - E * f.Ixyf ** 2 / f.Iyf * a * a) + pL ** 2 * G * f.Jf;      // F.4.3.3-40
+  const kwe = E * t ** 3 / (12 * (1 - mu * mu)) * (3 / ho + pL ** 2 * 19 * ho / 60 + pL ** 4 * ho ** 3 / 240);         // F.4.3.3-41
+  const kfg = pL ** 2 * (f.Af * (a * a * (f.Ixyf / f.Iyf) ** 2 - 2 * f.yo * a * (f.Ixyf / f.Iyf) + f.hx ** 2 + f.yo ** 2) + f.Ixf + f.Iyf); // F.4.3.3-42
+  const kwg = ho * t * Math.PI ** 2 / 13440 * (((45360 * (1 - xi) + 62160) * r * r + 448 * Math.PI ** 2 + (1 / r) ** 2 * (53 + 3 * (1 - xi)) * Math.PI ** 4) /
+    (Math.PI ** 4 + 28 * Math.PI ** 2 * r * r + 420 * r ** 4));                                                         // F.4.3.3-43
+  const beta = 1.0;
+  const Fd = beta * (kfe + kwe + kphi) / (kfg + kwg);                                                                     // F.4.3.3-37
+  const My = p.Sx * Fy, Mcrd = p.Sx * Fd, lam = Math.sqrt(My / Mcrd);
+  const Mn = lam <= 0.673 ? My : (1 - 0.22 * Math.sqrt(Mcrd / My)) * Math.sqrt(Mcrd / My) * My;
+  return { f, a, Lcr, Lm, L, kfe, kwe, kphi, kfg, kwg, beta, Fd, My, Mcrd, lam, Mn };
+}
+// ---------- Cortante (C3.2.1) ----------
+function shear(p) {
+  const { E, Fy } = MAT, d = dims(p), h = d.hw, t = p.t, kv = 5.34, ht = h / t, lim = Math.sqrt(E * kv / Fy);
+  let Fv, rango;
+  if (ht <= lim) { Fv = 0.60 * Fy; rango = 'h/t ≤ √(E kv/Fy)'; }
+  else if (ht <= 1.51 * lim) { Fv = 0.60 * Math.sqrt(E * kv * Fy) / ht; rango = '√(E kv/Fy) < h/t ≤ 1.51√(E kv/Fy)'; }
+  else { Fv = Math.PI ** 2 * E * kv / (12 * (1 - MAT.mu ** 2) * ht * ht); rango = 'h/t > 1.51√(E kv/Fy)'; }
+  return { h, ht, lim, kv, Fv, Aw: h * t, Vn: h * t * Fv, rango, phi: 0.95 };
+}
+
+// ---------- Cargas, combinaciones y análisis ----------
+// inp: { L (m), s (m), pend (%), D (kN/m2), Lr (kN/m2), G (kN/m2), Wp (kN/m2), Ws (kN/m2), nTemp (0,1,2), limDef (180,240), kphi (N·mm/mm/rad) }
+function combos(inp) {
+  const X = [['Lr', inp.Lr]]; if (inp.G > 0) X.push(['G', inp.G]);
+  const out = [];
+  for (const [xn, xv] of X) {
+    out.push({ id: 'B.2.4-1', txt: '1.4D', cD: 1.4, cX: 0, cW: 0, xn, xv });
+    out.push({ id: 'B.2.4-2', txt: `1.2D + 0.5${xn}`, cD: 1.2, cX: 0.5, cW: 0, xn, xv });
+    out.push({ id: 'B.2.4-3', txt: `1.2D + 1.6${xn}`, cD: 1.2, cX: 1.6, cW: 0, xn, xv });
+    out.push({ id: 'B.2.4-3', txt: `1.2D + 1.6${xn} + 0.8W(presión)`, cD: 1.2, cX: 1.6, cW: 0.8, xn, xv });
+    out.push({ id: 'B.2.4-3', txt: `1.2D + 1.6${xn} + 0.8W(succión)`, cD: 1.2, cX: 1.6, cW: -0.8, xn, xv });
+    out.push({ id: 'B.2.4-4', txt: `1.2D + 1.6W(presión) + 0.5${xn}`, cD: 1.2, cX: 0.5, cW: 1.6, xn, xv });
+    out.push({ id: 'B.2.4-4', txt: `1.2D + 1.6W(succión) + 0.5${xn}`, cD: 1.2, cX: 0.5, cW: -1.6, xn, xv });
+  }
+  out.push({ id: 'B.2.4-6', txt: '0.9D + 1.6W(presión)', cD: 0.9, cX: 0, cW: 1.6, xn: '-', xv: 0 });
+  out.push({ id: 'B.2.4-6', txt: '0.9D + 1.6W(succión)', cD: 0.9, cX: 0, cW: -1.6, xn: '-', xv: 0 });
+  return out;
+}
+// momentos del eje débil: viga continua de n luces iguales (apoyos en templetes)
+function weakMomentAt(x, L, n, w) {
+  if (n === 1) return w * x * (L - x) / 2;
+  const l = L / n;
+  if (n === 2) { const xx = x <= l ? x : L - x; return 3 * w * l / 8 * xx - w * xx * xx / 2; }
+  if (n === 3) {
+    if (x <= l || x >= 2 * l) { const xx = x <= l ? x : L - x; return 0.4 * w * l * xx - w * xx * xx / 2; }
+    const xx = x - l; return -0.1 * w * l * l + w * l / 2 * xx - w * xx * xx / 2;
+  }
+  throw new Error('n no soportado');
+}
+function weakMomentCoef(n) { return n === 1 ? 0.125 : (n === 2 ? 0.125 : 0.100); } // |M|max = coef w l^2, l = L/n
+
+function cbSegment(L, a, b) { // Cb para tramo [a,b] de viga simplemente apoyada con carga uniforme
+  const M = x => x * (L - x) / 2; let Mmax = 0;
+  for (let i = 0; i <= 100; i++) Mmax = Math.max(Mmax, Math.abs(M(a + (b - a) * i / 100)));
+  const MA = Math.abs(M(a + (b - a) / 4)), MB = Math.abs(M(a + (b - a) / 2)), MC = Math.abs(M(a + 3 * (b - a) / 4));
+  return 12.5 * Mmax / (2.5 * Mmax + 3 * MA + 4 * MB + 3 * MC);
+}
+
+// ---------- Método R (F.4.4.6.1.1): ala en tensión sujeta a la cubierta, ala comprimida libre (succión) ----------
+function rMethod(p, Lmm) {
+  const t = p.t, dd = p.A, wf = dims(p).wf;
+  const c = [
+    { txt: 'altura ≤ 292 mm', v: dd, ok: dd <= 292 },
+    { txt: 'aletas con rigidizador de borde', v: null, ok: p.C > 0 },
+    { txt: '60 ≤ altura/espesor ≤ 170', v: dd / t, ok: dd / t >= 60 && dd / t <= 170 },
+    { txt: '2.8 ≤ altura/ancho del ala ≤ 4.5', v: dd / p.B, ok: dd / p.B >= 2.8 && dd / p.B <= 4.5 },
+    { txt: '16 ≤ ancho plano/espesor del ala ≤ 43', v: wf / t, ok: wf / t >= 16 && wf / t <= 43 },
+    { txt: 'luz ≤ 10 m', v: Lmm / 1000, ok: Lmm <= 10000 },
+    { txt: 'Fy ≤ 410 MPa', v: MAT.Fy, ok: MAT.Fy <= 410 },
+  ];
+  const R = dd <= 165 ? 0.70 : (dd <= 216 ? 0.65 : 0.40); // Tabla F.4.4.6-1, sección C, luz simple
+  return { c, R, aplica: c.every(x => x.ok) };
+}
+
+function analizar(p, inp) {
+  const L = inp.L * 1000, s = inp.s, th = Math.atan(inp.pend / 100), c = Math.cos(th), sn = Math.sin(th);
+  const n = inp.nTemp + 1, Lb = L / n;
+  const sw = p.peso * 9.80665 / 1000; // kN/m peso propio
+  const Dlin = inp.D * s + sw;        // kN/m (sobre el plano de la cubierta)
+  const res = { p, inp, th, n, Lb, sw, Dlin };
+  // Resistencias
+  res.sec = strongSectionStrength(p);
+  res.dist = distortional(p, Lb, inp.kphi || 0);
+  res.cort = shear(p);
+  res.debil = weakStrength(p);
+  res.arr = !!inp.arrCub;
+  res.dist0 = (inp.kphi || 0) > 0 ? distortional(p, Lb, 0) : res.dist; // ala inferior (succión): no está sujeta a la cubierta
+  const phiMnLocal = 0.95 * res.sec.Mn, phiMnDist = 0.90 * res.dist.Mn, phiMnDist0 = 0.90 * res.dist0.Mn;
+  res.segs = [];
+  for (let i = 0; i < n; i++) { const a = i * Lb, b = (i + 1) * Lb, Cb = cbSegment(L, a, b); res.segs.push({ a, b, Cb, ltb: ltb(p, Lb, Cb) }); }
+  const gobTxt = (v, d) => v === phiMnLocal ? 'local (sección efectiva)' : (v === d ? 'distorsional' : 'lateral-torsional');
+  res.segs.forEach(sg => {
+    sg.phiMn = Math.min(phiMnLocal, 0.90 * sg.ltb.Mn, phiMnDist); sg.gob = gobTxt(sg.phiMn, phiMnDist);           // ala superior comprimida, sin arriostrar
+    sg.phiMnS = Math.min(phiMnLocal, 0.90 * sg.ltb.Mn, phiMnDist0); sg.gobS = gobTxt(sg.phiMnS, phiMnDist0);      // ala inferior comprimida (succión)
+  });
+  res.phiMnLocal = phiMnLocal;
+  // Gravedad: ala superior comprimida
+  if (res.arr) { res.phiMnG = Math.min(phiMnLocal, phiMnDist); res.gobG = res.phiMnG === phiMnLocal ? 'local (sección efectiva)' : 'distorsional'; }
+  else { res.phiMnG = Math.min(...res.segs.map(sg => sg.phiMn)); }
+  // Succión: ala inferior comprimida
+  res.rm = res.arr ? rMethod(p, L) : null;
+  res.useR = !!(res.rm && res.rm.aplica);
+  if (res.useR) { res.phiMnR = 0.90 * res.rm.R * res.sec.Mn; res.phiMnS = res.phiMnR; }
+  else res.phiMnS = Math.min(...res.segs.map(sg => sg.phiMnS));
+  const phiAt = (sg, up) => up ? (res.useR ? res.phiMnR : sg.phiMnS) : (res.arr ? res.phiMnG : sg.phiMn);
+  res.phiMnx = res.phiMnG;
+  res.phiMny = res.debil.phi * res.debil.Mn;
+  res.phiVn = res.cort.phi * res.cort.Vn;
+  res.phiMnxo = phiMnLocal;
+  // Combinaciones
+  res.combos = combos(inp).map(cb => {
+    const grav = cb.cD * Dlin + cb.cX * cb.xv * s; // kN/m
+    const wy = grav * c + cb.cW * (cb.cW >= 0 ? inp.Wp : inp.Ws) * s; // perpendicular (+ hacia la cubierta)
+    const wx = grav * sn;                                             // paralela a la cubierta
+    // envolvente a lo largo de la luz
+    const up = wy < 0;
+    let Mux = 0, Muy = 0, Vu = 0, rBiax = 0, rMV = 0, xBiax = 0, rMx = 0, phiU = Infinity;
+    const N = 240;
+    for (let i = 0; i <= N; i++) {
+      const x = L * i / N;
+      const mx = Math.abs(wy) * (x / 1000) * ((L - x) / 1000) / 2;          // kN·m
+      const my = Math.abs(weakMomentAt(x / 1000, L / 1000, n, wx));          // kN·m
+      const v = Math.abs(wy) * (L / 2000 - x / 1000);                         // kN
+      const sg = res.segs[Math.min(n - 1, Math.floor(x / Lb - 1e-9 < 0 ? 0 : (x / Lb) - 1e-9))];
+      const ph = phiAt(sg, up); phiU = Math.min(phiU, ph);
+      rMx = Math.max(rMx, mx * 1e6 / ph);
+      const rb = mx * 1e6 / ph + my * 1e6 / res.phiMny;
+      const rmv = Math.sqrt(Math.pow(mx * 1e6 / res.phiMnxo, 2) + Math.pow(Math.abs(v) * 1e3 / res.phiVn, 2));
+      if (rb > rBiax) { rBiax = rb; xBiax = x; }
+      rMV = Math.max(rMV, rmv); Mux = Math.max(Mux, mx); Muy = Math.max(Muy, my); Vu = Math.max(Vu, Math.abs(v));
+    }
+    return { ...cb, wy, wx, up, phiU, Mux, Muy, Vu, rBiax, xBiax, rMV, rMx, rV: Vu * 1e3 / res.phiVn };
+  });
+  // Deflexiones (servicio, perpendicular a la cubierta)
+  const Xs = Math.max(inp.Lr, inp.G || 0);
+  const wLr = Xs * s * c, wWp = 0.7 * inp.Wp * s, wWs = 0.7 * inp.Ws * s, wD = Dlin * c;
+  const Mserv = Math.max(wD + wLr, Math.abs(wD + wWp), Math.abs(wD - wWs)) * Math.pow(L / 1000, 2) / 8; // kN·m
+  const sI = serviceIe(p, Mserv * 1e6);
+  res.Ie_serv = sI.Ie; res.Mserv = Mserv;
+  const defl = w => 5 * w * Math.pow(L, 4) / (384 * MAT.E * sI.Ie); // w en kN/m = N/mm
+  res.def = { lim: L / inp.limDef, dLr: defl(wLr), dWp: defl(wWp), dWs: defl(wWs), dDLr: defl(wD + wLr), wLr, wWp, wWs, wD };
+  res.def.r = Math.max(res.def.dLr, res.def.dWp, res.def.dWs) / res.def.lim;
+  // Resumen
+  const g = k => Math.max(...res.combos.map(x => x[k]));
+  res.ratios = { flexX: g('rMx'), biax: g('rBiax'), corte: g('rV'), MV: g('rMV'), def: res.def.r };
+  res.rmax = Math.max(...Object.values(res.ratios));
+  res.ok = res.rmax <= 1.0;
+  res.combGob = res.combos.reduce((a, b) => (b.rBiax > a.rBiax ? b : a));
+  return res;
+}
+function recomendar(cat, inp) {
+  const all = cat.map(p => analizar(p, inp));
+  const ok = all.filter(r => r.ok).sort((a, b) => a.p.peso - b.p.peso || a.p.A - b.p.A);
+  return { all, best: ok[0] || null };
+}
+if (typeof module !== 'undefined' && typeof document === 'undefined') module.exports = { MAT, rMethod, flangeProps, buildCatalog, analizar, recomendar, effStrong, strongSectionStrength, distortional, shear, ltb, weakStrength, edgeStiffened, gradientElement, dims, serviceIe, cbSegment };
+
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const CAT=buildCatalog(CATALOGO_RAW);
+const optHtml=CAT.map((p,i)=>`<option value="${i}">${esc(p.nombre)}</option>`).join('');
+$('sel').insertAdjacentHTML('beforeend',optHtml);
+let last=null, lrAuto=true;
+$('Lr').addEventListener('input',()=>{lrAuto=false});
+function readInp(){
+  const v=id=>parseFloat($(id).value);
+  return {L:v('L'),s:v('s'),pend:v('pend'),D:(v('Dc')||0)+(v('Do')||0),Dc:v('Dc')||0,Do:v('Do')||0,Lr:v('Lr')||0,G:v('G')||0,Wp:v('Wp')||0,Ws:v('Ws')||0,nTemp:parseInt($('nT').value),limDef:parseInt($('lim').value),kphi:Math.max(0,parseFloat($('kphi').value)||0),arrCub:$('arr').checked,
+    est:$('est').value.trim(),proy:$('proy').value.trim(),ciu:$('ciu').value.trim()};
+}
+function updHints(){
+  const p=parseFloat($('pend').value)||0, deg=Math.atan(p/100)*180/Math.PI;
+  $('ang').textContent=`Ángulo θ = ${n(deg,1)}°.`;
+  const lr=deg>15?0.35:0.50;
+  $('lrHint').textContent=`NSR-10 Tabla B.4.2.1-2, cubierta inclinada en estructura metálica: ${deg>15?'más de 15°: 0.35':'15° o menos: 0.50'} kN/m².`;
+  if(lrAuto) $('Lr').value=lr.toFixed(2);
+  const w=[];['Wp','Ws'].forEach(k=>{const x=parseFloat($(k).value)||0; if(x<0.40) w.push(k==='Wp'?'presión':'succión');});
+  $('wWarn').textContent=w.length?`La ${w.join(' y la ')} es menor que el mínimo de 0.40 kN/m² de NSR-10 B.6.1.3.2.`:'';
+}
+['pend','Wp','Ws'].forEach(id=>$(id).addEventListener('input',updHints));
+
+function secSVG(p,w=260){
+  const sc=Math.min(150/p.A,(w-120)/p.B), A=p.A*sc,B=p.B*sc,C=p.C*sc,x0=70,y0=20,t=Math.max(2,p.t*sc);
+  const path=`M${x0+B},${y0+C} L${x0+B},${y0} L${x0},${y0} L${x0},${y0+A} L${x0+B},${y0+A} L${x0+B},${y0+A-C}`;
+  return `<svg viewBox="0 0 ${w} ${A+60}" width="100%" style="max-width:${w}px" role="img" aria-label="Sección transversal del perfil ${esc(p.nombre)}">
+  <path d="${path}" fill="none" stroke="currentColor" stroke-width="${t}" stroke-linejoin="round"/>
+  <line x1="${x0-18}" y1="${y0}" x2="${x0-18}" y2="${y0+A}" stroke="#ff4a1c" stroke-width="1.5"/>
+  <text x="${x0-24}" y="${y0+A/2}" text-anchor="end" font-size="13">${p.A}</text>
+  <line x1="${x0}" y1="${y0+A+16}" x2="${x0+B}" y2="${y0+A+16}" stroke="#ff4a1c" stroke-width="1.5"/>
+  <text x="${x0+B/2}" y="${y0+A+34}" text-anchor="middle" font-size="13">${p.B}</text>
+  <text x="${x0+B+8}" y="${y0+C/2+4}" font-size="13">${p.C}</text>
+  <text x="${x0+B/2}" y="${y0+A/2}" text-anchor="middle" font-size="13">t = ${p.t.toFixed(1)}</text>
+  <text x="${x0-24}" y="${y0+A/2+16}" text-anchor="end" font-size="11">mm</text></svg>`;
+}
+function bars(r){
+  const it=[['Flexión eje x',r.ratios.flexX],['Flexión biaxial',r.ratios.biax],['Cortante',r.ratios.corte],['Flexión + cortante',r.ratios.MV],['Deflexión',r.ratios.def]];
+  return `<div class="bars">${it.map(([k,v])=>`<div class="bar"><span>${k}</span><span class="tr"><i class="${v>1?'over':''}" style="width:${Math.min(v/1.25,1)*100}%"></i></span><b>${n(v)}</b></div>`).join('')}</div><p class="hint">La línea punteada marca 1.00.</p>`;
+}
+function resumen(best,r){
+  if(!best) return `<div class="big">Ningún perfil cumple</div><p>Ningún perfil PHR del catálogo cumple con estos datos. Reduzca la luz o la separación entre correas, o agregue templetes.</p>`;
+  const p=r.p, auto=$('sel').value==='auto';
+  return `<div class="res-top"><div>
+  <p class="hint">${auto?'Perfil recomendado: el más liviano que cumple':'Perfil elegido para la memoria'}</p>
+  <div class="big">${esc(p.nombre)}</div>
+  <p><span class="tag ${r.ok?'ok':'bad'}">${r.ok?'CUMPLE':'NO CUMPLE'}</span> relación máxima ${n(r.rmax)}${auto?'':` · el recomendado es ${esc(best.p.nombre)}`}</p>
+  <div class="facts"><div><b>${n(p.peso)}</b><span>kgf/m</span></div><div><b>${p.A} × ${p.B} × ${p.C}</b><span>peralte × ala × pestaña (mm)</span></div><div><b>${p.t.toFixed(1)}</b><span>espesor (mm)</span></div></div>
+  ${bars(r)}
+  </div><div>${secSVG(p)}<p class="hint">Combinación que gobierna: ${esc(r.combGob.txt)}.</p></div></div>`;
+}
+function tabla(all,r){
+  const rows=all.slice().sort((a,b)=>a.p.peso-b.p.peso||a.p.A-b.p.A);
+  return `<table class="stack"><thead><tr><th>Perfil</th><th>Peso kgf/m</th><th>φMnx gravedad kN·m</th><th>Relación máx.</th><th>Estado</th></tr></thead><tbody>${rows.map(a=>`<tr class="pick ${a===r?'sel':''}" data-i="${CAT.indexOf(a.p)}"><td>${esc(a.p.nombre)}</td><td>${n(a.p.peso)}</td><td>${n(a.phiMnx/1e6)}</td><td>${n(a.rmax)}</td><td class="${a.ok?'ok-t':'bad-t'}">${a.ok?'Cumple':'No cumple'}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function memoria(r,inp){
+  const p=r.p, s=r.sec, fl=s.fl, wb=s.web, d=r.dist, v=r.cort, de=r.def, th=r.th*180/Math.PI;
+  const hoy=new Date(), fecha=`${hoy.getDate()}/${hoy.getMonth()+1}/${hoy.getFullYear()}`;
+  const cr=r.combGob;
+  const ok=x=>x<=1?'<b class="ok-t">CUMPLE</b>':'<b class="bad-t">NO CUMPLE</b>';
+  const segRows=r.segs.map((g,i)=>`<tr><td>Tramo ${i+1} (${n(g.a/1000,2)} a ${n(g.b/1000,2)} m)</td><td>${n(g.Cb,3)}</td><td>${n(g.ltb.Fe,1)}</td><td>${n(g.ltb.Fc,1)}</td><td>${n(g.ltb.Sc,0)}</td><td>${n(0.9*g.ltb.Mn/1e6,3)}</td><td>${n(g.phiMn/1e6,3)}</td><td>${esc(g.gob)}</td></tr>`).join('');
+  const comb=r.combos.map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(c.txt)}</td><td>${n(c.wy,3)}</td><td>${n(c.wx,3)}</td><td>${n(c.Mux,3)}</td><td>${n(c.Muy,3)}</td><td>${n(c.Vu,3)}</td><td>${n(c.phiU/1e6,3)}</td><td>${n(c.rBiax,2)}</td></tr>`).join('');
+  const nT=inp.nTemp, coefY=nT===2?'0.100':'0.125';
+  const wa=r.debil.alma, wl=r.debil.labios;
+  return `
+<h2>Memoria de cálculo: correa de cubierta en perfil C</h2>
+<p><b>Proyecto:</b> ${esc(inp.proy||'—')} · <b>Ciudad:</b> ${esc(inp.ciu||'—')} · <b>Elaboró:</b> ${esc(inp.est||'—')} · <b>Fecha:</b> ${fecha}</p>
+<p><b>Curso:</b> Construcción y Diseño Estructural II (17146), Facultad de Arquitectura, Universidad del Atlántico.</p>
+
+<h3>1. Resultado</h3>
+<p>Perfil adoptado: <b>${esc(p.nombre)}</b>, acero ASTM A1011 SS Grado 50 (Fy = ${MAT.Fy} MPa), luz ${n(inp.L,2)} m, separación ${n(inp.s,2)} m, ${nT===0?'sin templetes':(nT===1?'un templete a L/2':'dos templetes a L/3')}. Relación demanda/capacidad máxima = ${n(r.rmax,2)}: ${ok(r.rmax)}.</p>
+
+<h3>2. Normas y supuestos</h3>
+<p>Cargas y combinaciones: NSR-10 Título B. Diseño por resistencia (DCCR): NSR-10 Título F, capítulo F.4. Límite de deflexión de referencia: IBC Tabla 1604.3.</p>
+<p>Supuestos: correa simplemente apoyada con carga uniforme; cargas muertas y viva aplicadas por m² de superficie inclinada (para la viva es conservador frente a la proyección horizontal); viento normal a la cubierta; los templetes dan apoyo lateral (longitud no arriostrada Lb = L/${nT+1}) y apoyo para la componente paralela a la cubierta; ${inp.kphi>0?`la cubierta da al ala comprimida una rigidez rotacional kφ = ${n(inp.kphi,0)} N·mm/mm/rad (valor ingresado por el usuario)`:'la cubierta no se considera como restricción rotacional del ala (kφ = 0, conservador)'}; ${r.arr?'la cubierta arriostra lateralmente el ala superior en toda la luz (opción marcada por el usuario, NSR-10 F.4.4.3.2): con gravedad no se revisa pandeo lateral-torsional, y con succión el ala inferior comprimida queda libre entre templetes':'la cubierta no se considera como arriostramiento lateral del ala comprimida entre templetes (conservador)'}; E = ${MAT.E.toLocaleString('es-CO')} MPa, G = ${n(MAT.G,0)} MPa, μ = 0.3.</p>
+
+<h3>3. Perfil: propiedades del catálogo</h3>
+<table><tr><th>Propiedad</th><th>Valor</th><th>Propiedad</th><th>Valor</th></tr>
+<tr><td>Peralte A (mm)</td><td>${p.A}</td><td>Área (mm²)</td><td>${n(p.area,2)}</td></tr>
+<tr><td>Ala B (mm)</td><td>${p.B}</td><td>Ix (mm⁴)</td><td>${n(p.Ix,0)}</td></tr>
+<tr><td>Pestaña C (mm)</td><td>${p.C}</td><td>Sx (mm³)</td><td>${n(p.Sx,0)}</td></tr>
+<tr><td>Espesor t (mm)</td><td>${p.t.toFixed(1)}</td><td>rx (mm)</td><td>${n(p.rx,2)}</td></tr>
+<tr><td>Peso (kgf/m)</td><td>${n(p.peso)}</td><td>Iy (mm⁴)</td><td>${n(p.Iy,0)}</td></tr>
+<tr><td>J (mm⁴)</td><td>${n(p.J,1)}</td><td>Sy (mm³)</td><td>${n(p.Sy,0)}</td></tr>
+<tr><td>Cw (mm⁶)*</td><td>${p.Cw.toExponential(4)}</td><td>ry (mm)</td><td>${n(p.ry,2)}</td></tr>
+<tr><td>xo (mm)*</td><td>${n(p.xo,2)}</td><td>ro (mm)*</td><td>${n(p.ro,2)}</td></tr></table>
+<p>Fuente: Acesco, Manual técnico Perfiles C y Z Grado 50, Tabla 14 (PHR), consultado el 15/12/2026. *Cw, xo y ro calculados con la geometría de línea media del perfil y radio interior de doblez de 5 mm, valor inferido porque reproduce el área, Ix e Iy de la Tabla 14 con diferencias menores a 0.4 %; el catálogo no publica el radio.</p>
+
+<h3>4. Cargas</h3>
+<p>θ = arctan(${n(inp.pend,1)}/100) = ${n(th,2)}°, cos θ = ${n(Math.cos(r.th),4)}, sen θ = ${n(Math.sin(r.th),4)}.</p>
+<div class="eq">D  = (teja ${n(inp.Dc,2)} + otras ${n(inp.Do,2)}) kN/m² × ${n(inp.s,2)} m + peso propio ${n(r.sw,4)} kN/m = ${n(r.Dlin,4)} kN/m
+Lr = ${n(inp.Lr,2)} kN/m² × ${n(inp.s,2)} m = ${n(inp.Lr*inp.s,4)} kN/m   (NSR-10 Tabla B.4.2.1-2)
+G  = ${n(inp.G,2)} kN/m² × ${n(inp.s,2)} m = ${n(inp.G*inp.s,4)} kN/m   (NSR-10 B.4.8.3)
+Wp = ${n(inp.Wp,2)} kN/m² × ${n(inp.s,2)} m = ${n(inp.Wp*inp.s,4)} kN/m (presión)   Ws = ${n(inp.Ws,2)} kN/m² × ${n(inp.s,2)} m = ${n(inp.Ws*inp.s,4)} kN/m (succión)
+Componentes: wy = (cargas de gravedad mayoradas) × cos θ ± viento;  wx = (cargas de gravedad mayoradas) × sen θ</div>
+
+<h3>5. Combinaciones de carga y solicitaciones (NSR-10 B.2.4.2)</h3>
+<p>Con L = 0 (no hay carga viva de piso), F = T = H = E = 0. wy perpendicular a la cubierta (positivo hacia la cubierta), wx paralela. Mux = wy·L²/8; Vu = wy·L/2; Muy con viga continua de ${nT+1} luz(es) iguales entre templetes, |Muy|máx = ${coefY}·wx·(L/${nT+1})².</p>
+<div class="scroll"><table><thead><tr><th>Ec.</th><th>Combinación</th><th>wy kN/m</th><th>wx kN/m</th><th>Mux kN·m</th><th>Muy kN·m</th><th>Vu kN</th><th>φMnx kN·m</th><th>Relación biaxial</th></tr></thead><tbody>${comb}</tbody></table></div>
+<p>Gobierna: <b>${esc(cr.txt)}</b> con Mux = ${n(cr.Mux,3)} kN·m, Muy = ${n(cr.Muy,3)} kN·m, Vu = ${n(cr.Vu,3)} kN.</p>
+
+<h3>6. Resistencia a flexión eje x</h3>
+<p><b>6.1 Sección efectiva por pandeo local (F.4.3.3.1.1, procedimiento I, inicio de fluencia).</b> Ala comprimida con pestaña (F.4.2.4), con f = ${n(s.fc,1)} MPa en la fibra comprimida:</p>
+<div class="eq">w = B − 2(R + t) = ${n(dims(p).wf,2)} mm;  w/t = ${n(fl.wt,2)};  S = 1.28√(E/f) = ${n(fl.S,2)}
+${fl.Ia?`Ia = 399 t⁴[(w/t)/S − 0.328]³ ≤ t⁴[115(w/t)/S + 5] = ${n(fl.Ia,2)} mm⁴
+Is = d³t/12 = ${n(fl.Is,2)} mm⁴  (d = pestaña plana = ${n(dims(p).dl,2)} mm);  RI = Is/Ia ≤ 1 = ${n(fl.RI,4)}
+n = 0.582 − (w/t)/(4S) ≥ 1/3 = ${n(fl.n,4)};  D/w = ${n(fl.Dw,4)}
+k = ${fl.Dw<=0.25?'3.57(RI)ⁿ + 0.43':'(4.82 − 5D/w)(RI)ⁿ + 0.43'} ≤ 4 = ${n(fl.k,4)}`:'w/t ≤ 0.328S: ala totalmente efectiva'}
+λ = (1.052/√k)(w/t)√(f/E) = ${n(fl.lam,4)};  ρ = (1 − 0.22/λ)/λ = ${n(fl.rho,4)}  (ρ = 1 si λ ≤ 0.673)
+b = ρw = ${n(fl.b,2)} mm;  pestaña: ψ = ${n(fl.psiLip,4)} (sección bruta), k = 0.578/(ψ + 0.34) = ${n(fl.kLip,4)} (F.4.2.3.2);  d′s = ${n(fl.dsp,2)} mm;  ds = d′s·RI = ${n(fl.ds,2)} mm</div>
+<p>Alma con gradiente de esfuerzos (F.4.2.2.3):</p>
+<div class="eq">h = A − 2(R + t) = ${n(dims(p).hw,2)} mm;  ψ = |f2/f1| = ${n(Math.abs(wb.psi),4)}
+k = 4 + 2(1 + ψ)³ + 2(1 + ψ) = ${n(wb.k,3)};  λ = ${n(wb.lam,4)};  be = ${n(wb.be,2)} mm
+b1 = be/(3 + ψ) = ${n(wb.b1,2)} mm;  b2 = ${n(wb.b2,2)} mm (F.4.2.2.3)  → alma ${s.webEff==='total'?'totalmente efectiva':'parcialmente efectiva'}</div>
+<div class="eq">Sección efectiva: Ae = ${n(s.Ae,2)} mm²;  eje neutro a ${n(s.yna,2)} mm del centro;  Ie = ${n(s.Ie,0)} mm⁴
+Se = ${n(s.Se,0)} mm³;  Mn = Se·Fy = ${n(s.Mn/1e6,3)} kN·m;  φb = 0.95 → φbMn = ${n(0.95*s.Mn/1e6,3)} kN·m</div>
+<p><b>6.2 Pandeo lateral-torsional (F.4.3.3.1.2.1)</b>, Lb = ${n(r.Lb/1000,2)} m, Ky = Kt = 1${r.arr?(r.useR?'. Con la cubierta como arriostramiento, esta verificación no se usa: con gravedad el ala superior comprimida está arriostrada (F.4.4.3.2) y con succión se aplica el método R (6.4). Se presenta como referencia':'. Con la cubierta como arriostramiento, con gravedad el ala superior comprimida está arriostrada (F.4.4.3.2) y esta verificación se usa solo para succión, porque el perfil no cumple los límites del método R (6.4)'):''}:</p>
+<div class="eq">σey = π²E/(Lb/ry)² = ${n(r.segs[0].ltb.sey,2)} MPa
+σt = [GJ + π²ECw/Lb²]/(A·ro²) = ${n(r.segs[0].ltb.st,2)} MPa
+Fe = Cb·ro·A·√(σey·σt)/Sf;  Cb = 12.5Mmáx/(2.5Mmáx + 3MA + 4MB + 3MC)
+Fc = Fy si Fe ≥ 2.78Fy;  Fc = (10/9)Fy(1 − 10Fy/(36Fe)) si 0.56Fy &lt; Fe &lt; 2.78Fy;  Fc = Fe si Fe ≤ 0.56Fy
+Mn = Sc·Fc (Sc: módulo efectivo con f = Fc en la fibra comprimida);  φb = 0.90</div>
+<div class="scroll"><table><thead><tr><th>Tramo</th><th>Cb</th><th>Fe MPa</th><th>Fc MPa</th><th>Sc mm³</th><th>φMn LTB kN·m</th><th>φMnx sin arriostrar kN·m</th><th>Gobierna</th></tr></thead><tbody>${segRows}</tbody></table></div>
+<p><b>6.3 Pandeo distorsional (F.4.3.3.1.4(b))</b>, β = 1.0 (conservador), ξweb = 2 (flexión pura), aleta comprimida con pestaña simple a 90°:</p>
+<div class="eq">Aleta + pestaña (línea media): b = B − t = ${n(d.f.b,2)} mm;  d = C − t/2 = ${n(d.f.d,2)} mm
+Af = ${n(d.f.Af,2)} mm²;  Jf = ${n(d.f.Jf,2)} mm⁴;  Ixf = ${n(d.f.Ixf,0)} mm⁴;  Iyf = ${n(d.f.Iyf,0)} mm⁴;  Ixyf = ${n(d.f.Ixyf,0)} mm⁴;  Cwf = 0
+xo − hx = ${n(d.a,2)} mm;  hx = ${n(d.f.hx,2)} mm;  yo = ${n(d.f.yo,2)} mm
+Lcr (F.4.3.3-39) = ${n(d.Lcr,0)} mm;  Lm = ${n(d.Lm,0)} mm (entre templetes o apoyos);  L = mín(Lcr, Lm) = ${n(d.L,0)} mm
+kφfe (F.4.3.3-40) = ${n(d.kfe,1)};  kφwe (F.4.3.3-41) = ${n(d.kwe,1)};  kφ = ${n(d.kphi,1)}   (N·mm/mm/rad)
+kφfg (F.4.3.3-42) = ${n(d.kfg,4)};  kφwg (F.4.3.3-43) = ${n(d.kwg,4)}   (mm²)
+Fd = β(kφfe + kφwe + kφ)/(kφfg + kφwg) = ${n(d.Fd,2)} MPa   (F.4.3.3-37)
+My = Sfy·Fy = ${n(d.My/1e6,3)} kN·m;  Mcrd = Sf·Fd = ${n(d.Mcrd/1e6,3)} kN·m;  λd = √(My/Mcrd) = ${n(d.lam,4)}
+Mn = ${d.lam<=0.673?'My (F.4.3.3-28)':'[1 − 0.22(Mcrd/My)^0.5](Mcrd/My)^0.5·My (F.4.3.3-29)'} = ${n(d.Mn/1e6,3)} kN·m;  φ = 0.90 → φMn = ${n(0.9*d.Mn/1e6,3)} kN·m</div>
+<p>Las propiedades de la aleta se obtienen de la geometría de línea media con esquina recta; (xo − hx) es la distancia de la unión aleta-alma al centro de cortante de la aleta.${inp.kphi>0?` Con succión el ala comprimida es la inferior, que no está sujeta a la cubierta: allí se usa kφ = 0, con φMn = ${n(0.9*r.dist0.Mn/1e6,3)} kN·m.`:''}${r.useR?' Con succión y método R no se revisa el pandeo distorsional (F.4.3.3.1.4, excepción de F.4.4.6.1.1).':''}</p>
+${r.arr?`<p><b>6.4 Succión con el ala en tensión sujeta a la cubierta (método R, F.4.4.6.1.1)</b>, luz simple, sección C, sin aislamiento (r = 1.0):</p>
+<table><thead><tr><th>Condición de F.4.4.6.1.1</th><th>Valor</th><th>Estado</th></tr></thead><tbody>${r.rm.c.map(x=>`<tr><td>${esc(x.txt)}</td><td>${x.v===null?'sí':n(x.v,2)}</td><td>${x.ok?'<b class="ok-t">cumple</b>':'<b class="bad-t">no cumple</b>'}</td></tr>`).join('')}</tbody></table>
+${r.useR?`<div class="eq">R (Tabla F.4.4.6-1, d = ${p.A} mm) = ${n(r.rm.R,2)}
+Mn = R·Se·Fy = ${n(r.rm.R,2)} × ${n(s.Mn/1e6,3)} = ${n(r.rm.R*s.Mn/1e6,3)} kN·m;  φb = 0.90 → φMn = ${n(r.phiMnR/1e6,3)} kN·m</div>
+<p>Las condiciones (8) a (13) de F.4.4.6.1.1 dependen de la cubierta, sus tornillos y los apoyos, y debe verificarlas quien diseña: lámina de acero de Fy ≥ 340 MPa y espesor ≥ 0.46 mm, crestas de altura ≥ 29 mm cada 305 mm como máximo, tornillos estructurales No. 12 como mínimo cada 305 mm como máximo, cerca del centro del ala, y ambas alas restringidas lateralmente en los apoyos.</p>`:`<p>El perfil no cumple todos los límites del método R. La NSR-10 pide en ese caso ensayos (F.4.6.1) o un método racional de análisis; esta memoria revisa el pandeo lateral-torsional del ala inferior entre templetes (6.2) y el lector debe confirmar ese criterio.</p>`}`:''}
+${r.arr?`<p>φMnx de diseño con gravedad (ala superior comprimida y arriostrada) = mínimo de 6.1 y 6.3 = <b>${n(r.phiMnG/1e6,3)} kN·m</b>. Con succión (ala inferior comprimida) = ${r.useR?'6.4':'mínimo de 6.1, 6.2 y 6.3'} = <b>${n(r.phiMnS/1e6,3)} kN·m</b>.</p>`:`<p>φMnx de diseño = mínimo de 6.1, 6.2 y 6.3 = <b>${n(r.phiMnG/1e6,3)} kN·m</b>${r.phiMnS<r.phiMnG-1?`; con succión = <b>${n(r.phiMnS/1e6,3)} kN·m</b>`:''}.</p>`}
+
+<h3>7. Resistencia a flexión eje y</h3>
+<p>Sección efectiva para los dos sentidos posibles del momento (alma comprimida: F.4.2.2.1 y F.4.2.2.3; pestañas comprimidas: F.4.2.3 y F.4.2.4 con el esfuerzo máximo sobre toda el ala, conservador). Mn = Se·Fy, φ = 0.90.</p>
+<div class="eq">Alma comprimida: Mn = ${n(wa.Mn/1e6,3)} kN·m;  pestañas comprimidas: Mn = ${n(wl.Mn/1e6,3)} kN·m
+φMny = 0.90 × ${n(r.debil.Mn/1e6,3)} = ${n(r.phiMny/1e6,3)} kN·m</div>
+
+<h3>8. Cortante (F.4.3.3.2.1, alma sin huecos)</h3>
+<div class="eq">h/t = ${n(v.ht,2)};  √(E·kv/Fy) = ${n(v.lim,2)} con kv = 5.34;  rango: ${esc(v.rango)}
+Fv = ${n(v.Fv,2)} MPa;  Aw = h·t = ${n(v.Aw,2)} mm²;  Vn = Aw·Fv = ${n(v.Vn/1e3,3)} kN;  φv = 0.95 → φVn = ${n(r.phiVn/1e3,3)} kN</div>
+
+<h3>9. Verificaciones por resistencia</h3>
+<table><thead><tr><th>Verificación</th><th>Expresión</th><th>Relación</th><th>Estado</th></tr></thead><tbody>
+<tr><td>Flexión eje x</td><td>Mux/φMnx ≤ 1.0</td><td>${n(r.ratios.flexX)}</td><td>${ok(r.ratios.flexX)}</td></tr>
+<tr><td>Flexión biaxial (F.4.3.5.2.1, ec. F.4.3.5-6 con P = 0)</td><td>Mux/φMnx + Muy/φMny ≤ 1.0</td><td>${n(r.ratios.biax)}</td><td>${ok(r.ratios.biax)}</td></tr>
+<tr><td>Cortante</td><td>Vu/φVn ≤ 1.0</td><td>${n(r.ratios.corte)}</td><td>${ok(r.ratios.corte)}</td></tr>
+<tr><td>Flexión y cortante (F.4.3.3.3.1)</td><td>√[(Mux/φMnxo)² + (Vu/φVn)²] ≤ 1.0</td><td>${n(r.ratios.MV)}</td><td>${ok(r.ratios.MV)}</td></tr>
+</tbody></table>
+<p>Las relaciones se evalúan en 241 puntos a lo largo de la luz para cada combinación; φMnxo = φbSeFy = ${n(r.phiMnxo/1e6,3)} kN·m.</p>
+
+<h3>10. Deflexión (servicio, perpendicular a la cubierta)</h3>
+<div class="eq">Ie al esfuerzo de servicio (F.4.3.3.1.1, procedimiento I) = ${n(r.Ie_serv,0)} mm⁴, con M servicio = ${n(r.Mserv,3)} kN·m
+Δ = 5wL⁴/(384·E·Ie);  límite L/${inp.limDef} = ${n(de.lim,2)} mm
+Δ(${inp.G>inp.Lr?'G':'Lr'}) con w = ${n(de.wLr,4)} kN/m: ${n(de.dLr,2)} mm
+Δ(0.7Wp) con w = ${n(de.wWp,4)} kN/m: ${n(de.dWp,2)} mm;  Δ(0.7Ws) con w = ${n(de.wWs,4)} kN/m: ${n(de.dWs,2)} mm
+Informativo: Δ(D + ${inp.G>inp.Lr?'G':'Lr'}) = ${n(de.dDLr,2)} mm</div>
+<p>Relación Δmáx/límite = ${n(r.ratios.def)}: ${ok(r.ratios.def)}. Según IBC Tabla 1604.3 el viento puede tomarse como 0.7 veces la carga de componentes y revestimientos, y en miembros de acero la carga muerta se toma igual a cero para el límite D + L.</p>
+
+<h3>11. Conclusión</h3>
+<p>El perfil ${esc(p.nombre)} ${r.ok?'cumple':'no cumple'} las verificaciones de resistencia y deflexión para las cargas indicadas, con una relación máxima de ${n(r.rmax)}.</p>
+
+<h3>12. Alcance y limitaciones</h3>
+<p>No se verifican: arrugamiento del alma en los apoyos (F.4.3.3.4), la conexión de la correa a la cercha o viga, el diseño de los templetes y su anclaje, ni el efecto de las perforaciones del alma; la ficha técnica de Acesco indica que los perfiles desde 120 mm se suministran perforados, y las perforaciones reducen la resistencia a cortante (F.4.3.3.2.2). ${r.arr?'Tampoco se diseñan los anclajes de la cubierta que exige F.4.4.6.3.1, ni se verifica que el desplazamiento lateral del ala superior entre anclajes, con cargas de servicio, no pase de L/360. ':'Con succión, si el ala en tensión está sujeta a un tablero que cumpla las condiciones de F.4.4.6.1.1, NSR-10 indica calcular Mn = R·Se·Fy; esta memoria usa en su lugar el pandeo lateral-torsional entre templetes, que es una verificación distinta y debe revisarse en cada caso. '}Esta memoria es un ejercicio académico y no reemplaza el diseño firmado por un ingeniero civil con matrícula profesional.</p>
+<p>Fuentes: Acesco, Manual técnico Perfiles C y Z Grado 50, Tabla 14; Acesco, Ficha técnica de perfiles, actualización No. 12 (marzo de 2025); NSR-10 Título B y Título F (capítulo F.4); IBC Tabla 1604.3.</p>`;
+}
+const memoCSS=`body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000}h2{font-size:16pt}h3{font-size:13pt;margin-top:14pt}table{border-collapse:collapse;margin:6pt 0}td,th{border:1px solid #888;padding:3pt 6pt;font-size:10pt}.eq{font-family:Consolas,monospace;font-size:9.5pt;white-space:pre-wrap;border-left:3px solid #ff4a1c;padding:4pt 8pt;background:#f4f4f2}.ok-t{color:#17703a}.bad-t{color:#c2240b}`;
+function memoDoc(){ return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Memoria de cálculo de correa</title><style>${memoCSS}</style></head><body>${$('memo').innerHTML.replace(/\n(?=[^<]*<\/div>)/g,'<br>')}</body></html>`; }
+
+function calcular(){
+  updHints();
+  const inp=readInp();
+  if(!(inp.L>0&&inp.s>0&&inp.pend>=0)) { $('resumen').innerHTML='<p class="warn">Revise la luz, la separación y la pendiente.</p>'; return; }
+  const {all,best}=recomendar(CAT,inp);
+  const selv=$('sel').value;
+  const r= selv==='auto' ? (best||all.reduce((a,b)=>a.rmax<b.rmax?a:b)) : all[parseInt(selv)];
+  last={r,inp};
+  $('resumen').innerHTML=resumen(best,r);
+  $('tabla').innerHTML=tabla(all,r);
+  $('memo').innerHTML=memoria(r,inp);
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();calcular();});
+$('sel').addEventListener('change',calcular);
+['nT','lim','arr'].forEach(id=>$(id).addEventListener('change',calcular));
+$('tabla').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]'); if(!tr) return; $('sel').value=tr.dataset.i; calcular(); $('memo').scrollIntoView({behavior:'smooth'});});
+
+$('bCopy').addEventListener('click',async()=>{
+  const html=memoDoc(), txt=$('memo').innerText;
+  try{
+    if(window.ClipboardItem){ await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]); }
+    else await navigator.clipboard.writeText(txt);
+    $('msg').textContent='Memoria copiada. Péguela en Word o Google Docs.';
+  }catch(err){
+    try{ await navigator.clipboard.writeText(txt); $('msg').textContent='Memoria copiada como texto.'; }
+    catch(e2){ $('msg').textContent='El navegador no permitió copiar. Seleccione el texto de la memoria y cópielo manualmente.'; }
+  }
+});
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function nombreArchivo(ext){ return `memoria-correa-${(last&&last.r.p.nombre||'perfil').replace(/[^A-Za-z0-9]+/g,'-')}.${ext}`; }
+let dl=null;
+async function guardar(ext,mime){
+  const data=memoDoc(), filename=nombreArchivo(ext);
+  if(dl){ try{ await dl.save({filename,data}); $('msg').textContent='Archivo guardado. Ábralo con Word para editarlo.'; }catch(e){ $('msg').textContent=(e&&e.code==='declined')?'Descarga cancelada.':'La descarga no está disponible aquí. Use "Copiar memoria".'; } return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:mime})); a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+}
+$('bDoc').addEventListener('click',()=>guardar('doc','application/msword'));
+$('bHtml').addEventListener('click',()=>guardar('html','text/html'));
+$('bPrint').addEventListener('click',()=>window.print());
+if(!inFrame){ $('bDoc').hidden=false; $('bHtml').hidden=false; $('bPrint').hidden=false; }
+else if(window.claude&&window.claude.use){ window.claude.use('downloads').then(x=>{ if(x){ dl=x; $('bHtml').hidden=false; } }).catch(()=>{}); }
+calcular();
+}
+</script>
+</body>
+</html>
